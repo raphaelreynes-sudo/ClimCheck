@@ -14,6 +14,8 @@ Elle s'installe sur l'écran d'accueil de l'iPhone avec sa propre icône, sans a
 | `js/brand.js` | Nom, logo, voix (mots de l'appli), couleurs du rapport Word | Pour changer de nom, de logo ou de mots |
 | `js/checklist.js` | **Les points de contrôle** | Pour ajouter, retirer ou modifier un point |
 | `js/lexique.js` | **Les mots de la clim** et le quiz du jour | Pour ajouter un mot ou une question |
+| `js/donnees.js` | **La base** : appareils (fiches fabricants), fluides (PRP, tables pression-température), règles F-gas | Pour ajouter un modèle ou corriger une valeur |
+| `js/schema.js` + `css/schema.css` | **Le schéma de la clim** dans « Les mots » (22 pièces, froid et chaud, cycle) | Pour changer un texte de pièce ou le dessin |
 | `js/config.js` | Numéro de version, adresse du serveur IA | À chaque mise en ligne |
 | `sw.js` | Ce que le téléphone garde pour marcher sans réseau | À chaque mise en ligne (version) |
 | `js/app.js` | L'appli elle-même (écrans, calculs, mode terrain) | Pour une nouvelle fonction |
@@ -27,7 +29,7 @@ Elle s'installe sur l'écran d'accueil de l'iPhone avec sa propre icône, sans a
 ## Mettre une nouvelle version en ligne
 
 1. Modifie le fichier voulu (sur GitHub : ouvre le fichier, crayon, « Commit changes »).
-2. Augmente le numéro de version **aux deux endroits** : `js/config.js` (`appVersion`) et `sw.js` (`VERSION`). Exemple : `4.1.0` devient `4.1.1`.
+2. Augmente le numéro de version **aux deux endroits** : `js/config.js` (`appVersion`) et `sw.js` (`VERSION`). Exemple : `4.2.0` devient `4.2.1`.
 3. Attends une minute que GitHub Pages publie, puis ouvre l'appli deux fois sur le téléphone : la nouvelle version s'installe à la première ouverture et s'affiche à la suivante.
 
 Sans l'étape 2, les téléphones gardent l'ancienne version.
@@ -51,6 +53,15 @@ Change aussi la date `version` en haut du fichier : elle s'imprime en bas de cha
 ## Le lexique
 
 `js/lexique.js` contient les mots (`termes`), les questions du quiz (`quiz`) et la liste `mots` qui dit quels mots souligner dans l'appli. Pour qu'un nouveau mot soit souligné, ajoute-le à `termes` puis une ligne dans `mots` : `["condensats", "H₂O"]` (le mot tel qu'il apparaît, puis le code du terme).
+
+## La base
+
+`js/donnees.js` contient `window.CC_DATA` :
+- `modeles` : un objet par appareil, avec ses valeurs relevées dans la fiche du fabricant (`source`). `cles` = le début des références sans tirets ni espaces (ex. `"FTXM25A"`) : quand le technicien tape une référence qui commence ainsi, l'appli propose de remplir l'appareil et ajoute les points du modèle (longueurs, dénivelé, charge en plus, diamètres). `note` signale une valeur à vérifier.
+- `fluides` : PRP (4e rapport du GIEC, celui du règlement F-gas), classe de sécurité, et `bulle` / `rosee` = pression absolue en bar de −30 à +60 °C, degré par degré (calcul CoolProp).
+- `regles` : seuils du contrôle d'étanchéité, calendrier F-gas, garanties, règles françaises.
+
+Une valeur manque (`null`) quand la fiche ne la donne pas : rien n'est inventé.
 
 ## La marque
 

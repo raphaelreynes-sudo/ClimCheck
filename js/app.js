@@ -42,27 +42,12 @@
 
   /* ---------- État ---------- */
   function blank() {
-    return { id: uid(), createdAt: Date.now(), updatedAt: Date.now(), example: false, checklistVersion: CL.version,
+    return { id: uid(), createdAt: Date.now(), updatedAt: Date.now(), checklistVersion: CL.version,
       chantier: { client: "", adresse: "", date: today(), installateur: "", datePose: "", technicien: lsGetJ("cc-tech", "") },
       appareil: { marque: "", gamme: "", refInt: "", refExt: "", pFroid: "", pChaud: "", fluide: "", charge: "", serie: "", annee: "", type: "", bruitFicheInt: "", bruitFicheExt: "", source: "", confiance: "", remarques: "" },
       plate: null, plate2: null, specifiques: [],
       mesures: { mode: "froid", periode: "jour", tExt: "", tReprise: "", tSouffl: "", dbInt: "", dbExt: "", dbAvec: "", dbSans: "", puissW: "" },
       points: {}, conclusion: "" };
-  }
-  function example() {
-    const s = blank(); s.example = true;
-    Object.assign(s.chantier, { client: "Mme Exemple (fictif)", adresse: "12 rue des Lilas, 31000 Toulouse", installateur: "Clim Sud Pose (fictif)", datePose: "2026-06-20", technicien: "Raphael" });
-    Object.assign(s.appareil, { marque: "Daikin", gamme: "Emura (mural)", refInt: "FTXJ25AW", refExt: "RXJ25A", type: "Murale", annee: "2026", pFroid: "2.5", pChaud: "3.2", fluide: "R32", charge: "0.76", bruitFicheInt: "19", bruitFicheExt: "46", source: "exemple" });
-    s.specifiques = [{ titre: "Longueur des liaisons", detail: "Minimum 1,5 m, maximum 20 m pour cette taille (à confirmer dans la notice d'installation).", s: "ok", note: "" },
-      { titre: "Dénivelé maximal", detail: "15 m entre unités intérieure et extérieure (à confirmer dans la notice d'installation).", s: "", note: "" },
-      { titre: "Charge complémentaire", detail: "Pas de complément de R32 jusqu'à 10 m de liaison ; au-delà, voir le tableau de la notice.", s: "", note: "" }];
-    Object.assign(s.mesures, { mode: "froid", tExt: "31", tReprise: "26.5", tSouffl: "14", dbInt: "27", dbExt: "49", dbAvec: "42", dbSans: "38", puissW: "610" });
-    const set = (id, st, note) => s.points[id] = { s: st, note: note || "", photos: [] };
-    ["ue_support", "ue_degag", "ue_voisin", "lf_isol", "lf_cint", "lf_racc", "ui_niv", "ui_degag", "co_pente", "co_test", "el_prot", "el_terre", "fo_dem", "fo_vent", "do_attest"].forEach(i => set(i, "ok"));
-    set("ue_plots", "def", "Unité posée directement sur la console, sans silent-blocs : vibrations perçues dans la chambre.");
-    set("lf_prot", "def", "Isolant nu en façade sud sur environ 1 m, déjà durci par le soleil.");
-    set("co_pompe", "na");
-    return s;
   }
   let S, dirty = false, saveTimer = null, view = "ctrl";
   const LS = "climcheck-draft-v1";
@@ -192,7 +177,7 @@
   const triHTML = (key, st) => `<div class="tri" role="group" aria-label="Résultat">${[["ok", "OK"], ["def", "Défaut"], ["na", "N/A"]].map(([k, l]) => `<button type="button" class="${k}${st === k ? " on" : ""}" data-tri="${key}" data-v="${k}" aria-pressed="${st === k}">${l}</button>`).join("")}</div>`;
   function pointHTML(p) {
     const v = ptOf(S, p.key) || {}; const st = v.s || ""; const used = new Set(); const pid = p.key.split(":")[1];
-    return `<div class="item s-${st}" id="${domId(p.key)}"><div class="item-top"><p>${lexify(p.t, used)}${p.d ? `<small>${lexify(p.d, used)}</small>` : ""}</p>${p.maj ? '<span class="tag maj" title="Point important">MAJEUR</span>' : ""}${p.spec ? `<span class="tag ia">${S.appareil.source === "exemple" ? "EXEMPLE" : "MODÈLE"}</span>` : ""}${p.cond ? '<span class="tag cond" title="Affiché pour ce type d\'appareil">CE MODÈLE</span>' : ""}</div>
+    return `<div class="item s-${st}" id="${domId(p.key)}"><div class="item-top"><p>${lexify(p.t, used)}${p.d ? `<small>${lexify(p.d, used)}</small>` : ""}</p>${p.maj ? '<span class="tag maj" title="Point important">MAJEUR</span>' : ""}${p.spec ? `<span class="tag ia">${S.appareil.source === "base" ? "BASE" : "MODÈLE"}</span>` : ""}${p.cond ? '<span class="tag cond" title="Affiché pour ce type d\'appareil">CE MODÈLE</span>' : ""}</div>
     ${triHTML(p.key, st)}
     ${st === "def" ? `<div class="defect">${(v.note || "").trim() ? "" : '<span class="needs">Décris le défaut : il ira tel quel dans le rapport.</span>'}<textarea class="i" data-note="${p.key}" placeholder="Ce que tu as constaté, où, et ce qu'il faut refaire">${esc(v.note)}</textarea>
      ${p.spec ? "" : `<div class="thumbs">${(v.photos || []).map((ph, i) => `<div class="thumb"><img src="${esc(phSrc(ph))}" alt="Photo du défaut"><button type="button" data-delph="${pid}:${i}" aria-label="Retirer la photo">×</button></div>`).join("")}<button type="button" class="addph" data-addph="${pid}">+ Photo</button></div>`}</div>` : ""}</div>`;
@@ -203,7 +188,7 @@
     const model = [a.marque, a.refInt || a.refExt].filter(Boolean).join(" ") || "Appareil non identifié";
     return `<div class="summary" id="summary">${gauge(y.pct, y.v.st)}<div class="sum-txt"><h2>${esc(S.chantier.client || "Nouveau contrôle")}</h2><p>${esc(model)} · ${y.done}/${y.total} points · ${y.defs.length} défaut${y.defs.length > 1 ? "s" : ""}</p><span class="pill ${y.v.st}">${y.v.t}</span></div></div>`; }
   function measuresHTML() { const ms = evalMesures(S);
-    if (!ms.length) return `<p class="hint">Les résultats s'affichent ici au fur et à mesure de la saisie.</p>`;
+    if (!ms.length) return "";
     return ms.map(x => { const u = new Set(); return `<div class="ro ${x.st}"><b>${lexify(x.label, u)}</b><span class="v">${esc(x.v)}</span><small>${lexify(x.ref, u)}. ${esc(x.msg)}</small></div>`; }).join(""); }
   function verdictHTML() { const y = synth(S);
     const list = [...y.defs.map(d => `${d.maj ? "<b>Majeur</b> · " : ""}${esc(d.t)}${d.note ? ` : ${esc(d.note)}` : ""}`), ...y.mBad.map(m => `<b>Mesure</b> · ${esc(m.label)} : ${esc(m.v)}`), ...y.mWarn.map(m => `Mesure à surveiller · ${esc(m.label)} : ${esc(m.v)}`)];
@@ -212,7 +197,7 @@
     if (!miss.length) return `<div id="missing"></div>`;
     const pts = miss.filter(x => x.key).length;
     return `<div class="missing" id="missing"><h4>Encore ${miss.length} élément${miss.length > 1 ? "s" : ""} avant le rapport</h4><ul>${miss.slice(0, 8).map(x => `<li><span>${esc(x.t)}</span><button class="btn small" type="button" data-go="${esc(x.go)}">Aller</button></li>`).join("")}</ul>${miss.length > 8 ? `<p class="hint" style="margin:0">… et ${miss.length - 8} autre${miss.length - 8 > 1 ? "s" : ""}.</p>` : ""}${pts ? `<button class="btn primary" type="button" data-act="field">Finir les ${pts} point${pts > 1 ? "s" : ""} au pouce, un par un</button>` : ""}</div>`; }
-  function progHTML() { const miss = S.example ? [] : missingList(S); const n = miss.length;
+  function progHTML() { const miss = missingList(S); const n = miss.length;
     return `<button class="prog${n ? "" : " done"}" id="prog" type="button" aria-label="${n ? n + " éléments restants : aller au suivant" : "Contrôle complet : aller au rapport"}">${n ? `<i></i><b>${n}</b><span class="pl"> restant${n > 1 ? "s" : ""}</span>` : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span class="pl">Complet</span>`}</button>`; }
   function garantieTxt(s = S) { const d = s.chantier.datePose; if (!d) return ""; const pose = new Date(d + "T12:00:00"); const fin = new Date(pose); fin.setFullYear(fin.getFullYear() + 1);
     const jours = Math.round((fin - new Date()) / 864e5);
@@ -224,7 +209,6 @@
     if (f.includes("R290")) return `<p class="hint">R290 (propane) : fluide inflammable, vérifie que l'emplacement respecte la notice (volume de la pièce, pas de source d'étincelle).</p>`;
     return ""; }
   function savedLine() {
-    if (S.example) return "Exemple : pas enregistré";
     if (!P.store) return "Brouillon gardé sur cet appareil";
     const where = P.store.kind === "local" ? "sur ce téléphone" : "";
     return dirty ? "Enregistrement…" : S.savedAt ? `Enregistré ${where} à ${new Date(S.savedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : "Pas encore enregistré";
@@ -241,7 +225,6 @@
     const saveName = P.mode === "site" && matchMedia("(pointer: coarse)").matches ? "Envoyer le rapport Word" : "Télécharger le rapport Word";
     const miss = missingList(S);
     $("#viewCtrl").innerHTML = `
-    ${S.example ? `<div class="example"><p><b>Exemple fictif.</b> Voici à quoi ressemble un contrôle rempli. Touche « Démarrer » pour un vrai contrôle.</p><button class="btn small heat" type="button" data-act="start">Démarrer</button></div>` : ""}
     ${summaryHTML()}
 
     <div class="step" id="st1"><div class="step-h"><span class="n">1</span><h3>Chantier</h3></div>
@@ -258,7 +241,6 @@
       <div class="row" style="margin-top:12px">
        <button class="btn primary" type="button" data-act="shoot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>${S.plate ? "Reprendre la photo" : "Photographier la plaque"}</button><button class="btn" type="button" data-act="pick">Choisir une photo</button>
       </div>
-      ${canImg ? "" : `<p class="hint">${P.mode === "site" ? "La lecture automatique de la plaque n'est pas encore activée sur ton site : la photo est gardée pour le rapport, et tu saisis la référence ci-dessous." : "La lecture de photo par l'IA n'est pas disponible ici : la photo est gardée pour le rapport, saisis la référence ci-dessous."}</p>`}
       ${S.plate ? `<div class="plate2">${S.plate2 ? `<img src="${esc(phSrc(S.plate2))}" alt="Plaque de l'autre unité">` : ""}<div><b>${S.plate2 ? "Deuxième plaque" + (canImg ? " lue" : " gardée") : "Et l'autre unité ?"}</b><span>${S.plate2 ? (canImg ? "Les champs vides ont été complétés avec cette plaque. Vérifie surtout la charge de fluide." : "Photo gardée pour le rapport.") : lexify("La charge de fluide est souvent sur la plaque de l'unité extérieure. Photographie-la aussi" + (canImg ? " : l'appli complète les champs vides." : "."))}</span><div class="row"><button class="btn small" type="button" data-act="shoot2">${S.plate2 ? "Reprendre" : "Photographier l'autre plaque"}</button><button class="btn small ghost" type="button" data-act="pick2">Choisir</button></div></div></div>` : ""}
       <div class="ai-msg" id="aiMsg"></div>
       <div class="or">${canImg ? "ou saisis la référence" : "référence de l'appareil"}</div>
@@ -268,7 +250,8 @@
        ${field("appareil.serie", "N° de série", { full: true, ph: "Sur la plaque" })}
        ${field("appareil.pFroid", "Puissance froid", { num: 1, unit: "kW" })}${field("appareil.pChaud", "Puissance chaud", { num: 1, unit: "kW" })}
        ${field("appareil.fluide", "Fluide", { ph: "R32, R290…" })}${field("appareil.charge", "Charge de fluide", { num: 1, unit: "kg" })}
-       ${field("appareil.bruitFicheInt", "Bruit fiche (int.)", { num: 1, unit: "dB(A)" })}${field("appareil.bruitFicheExt", "Bruit fiche (ext.)", { num: 1, unit: "dB(A)" })}</div>
+       ${field("appareil.bruitFicheInt", "Bruit fiche (int.)", { num: 1, unit: "dB(A)", ph: "grande vitesse" })}${field("appareil.bruitFicheExt", "Bruit fiche (ext.)", { num: 1, unit: "dB(A)" })}</div>
+      <div id="baseMatch">${baseMatchHTML()}</div>
       ${ai ? `<div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="lookup">Trouver les points à vérifier pour ce modèle</button></div>` : ""}
       ${a.remarques ? `<p class="hint">${esc(a.remarques)}</p>` : ""}
       <div id="fluideNote">${fluideNote()}</div>
@@ -295,7 +278,7 @@
     <div class="step" id="st4"><div class="step-h"><span class="n">4</span><h3>Points de contrôle</h3><span class="aside" id="ptCount">${answered}/${pts.length}</span></div>
      ${answered < pts.length ? `<div class="fieldcta"><p><b>Mode terrain</b>Un point à la fois, gros boutons, l'appli passe toute seule au suivant.</p><button class="btn primary" type="button" data-act="field">${answered ? "Reprendre" : "Lancer"}</button></div>` : ""}
      ${groupsHTML}
-     ${specs.length ? `<p class="hint">Les points « modèle » sont proposés à partir de la référence : vérifie-les dans la notice d'installation.</p>` : ""}</div>
+</div>
 
     <div class="step" id="st5"><div class="step-h"><span class="n">5</span><h3>Rapport</h3></div>
      ${verdictHTML()}
@@ -305,9 +288,8 @@
       ${ai ? `<div class="row" style="margin-top:10px"><button class="btn small" type="button" data-act="redige">Rédiger la conclusion avec l'IA</button></div>` : ""}
       <div class="ai-msg" id="aiMsg2"></div>
       <div class="row" style="margin-top:14px">
-       <button class="btn primary big" type="button" data-act="docx" id="btnDocx"${P.canSaveFile() && (!miss.length || S.example) ? "" : " disabled"}>${miss.length && !S.example ? "Rapport : il reste " + miss.length + " élément" + (miss.length > 1 ? "s" : "") : saveName}</button>
+       <button class="btn primary big" type="button" data-act="docx" id="btnDocx"${P.canSaveFile() && !miss.length ? "" : " disabled"}>${miss.length ? "Rapport : il reste " + miss.length + " élément" + (miss.length > 1 ? "s" : "") : saveName}</button>
       </div>
-      ${!P.canSaveFile() ? `<p class="hint">Le téléchargement n'est pas disponible dans cette vue.</p>` : ""}
       <p class="saved" id="savedLine">${savedLine()}</p>
      </div></div>`;
     $("#progSlot").innerHTML = progHTML();
@@ -319,16 +301,17 @@
     const mi = $("#missing"); if (mi) mi.outerHTML = missingHTML();
     const g = $("#garantie"); if (g) g.innerHTML = S.chantier.datePose ? lexify(garantieTxt()) : "";
     const fn = $("#fluideNote"); if (fn) fn.innerHTML = fluideNote();
+    const bm = $("#baseMatch"); if (bm) bm.innerHTML = baseMatchHTML();
     const miss = missingList(S); const b = $("#btnDocx");
-    if (b) { const ok = P.canSaveFile() && (!miss.length || S.example); b.disabled = !ok; b.textContent = miss.length && !S.example ? "Rapport : il reste " + miss.length + " élément" + (miss.length > 1 ? "s" : "") : (P.mode === "site" && matchMedia("(pointer: coarse)").matches ? "Envoyer le rapport Word" : "Télécharger le rapport Word"); }
+    if (b) { const ok = P.canSaveFile() && !miss.length; b.disabled = !ok; b.textContent = miss.length ? "Rapport : il reste " + miss.length + " élément" + (miss.length > 1 ? "s" : "") : (P.mode === "site" && matchMedia("(pointer: coarse)").matches ? "Envoyer le rapport Word" : "Télécharger le rapport Word"); }
     $("#progSlot").innerHTML = progHTML();
   }
   function touch() {
     S.updatedAt = Date.now(); dirty = true; lsSet(); const l = $("#savedLine"); if (l) l.textContent = savedLine();
-    if (P.store && !S.example) { clearTimeout(saveTimer); saveTimer = setTimeout(() => persist(false), P.store.kind === "local" ? 600 : 1500); }
+    if (P.store) { clearTimeout(saveTimer); saveTimer = setTimeout(() => persist(false), P.store.kind === "local" ? 600 : 1500); }
   }
   async function persist(manual) {
-    if (!P.store || S.example) return; clearTimeout(saveTimer);
+    if (!P.store) return; clearTimeout(saveTimer);
     try { S.savedAt = Date.now(); await P.store.put(P.store.kind === "local" ? JSON.parse(JSON.stringify(S)) : stripPhotos(S)); dirty = false; const l = $("#savedLine"); if (l) l.textContent = savedLine(); if (manual) toast("Contrôle enregistré"); }
     catch (e) { if (manual || P.store.kind === "local") toast(e && (e.code === "quota_exceeded" || e.name === "QuotaExceededError") ? "Espace plein : exporte puis supprime d'anciens contrôles" : "Enregistrement impossible, réessaie"); }
   }
@@ -343,7 +326,6 @@
   /* ---------- Mode terrain : un point à la fois ---------- */
   let FM = null;
   function openField() {
-    if (S.example) { S = blank(); dirty = false; lsSet(); renderCtrl(); }
     const list = pointList(S); let i = list.findIndex(p => !(ptOf(S, p.key) || {}).s); if (i < 0) i = 0;
     FM = { i, done: false, opener: document.activeElement }; $("#fm").hidden = false; document.body.style.overflow = "hidden"; renderField();
   }
@@ -406,18 +388,146 @@
     $("#lexCount").textContent = `${L.termes.length} mots · tu en as ouvert ${seenTerms.size}`;
   }
   function renderLexView() {
-    $("#viewLex").innerHTML = `<div class="step"><div class="step-h"><h3>Lexique de la clim</h3><span class="aside" id="lexCount"></span></div><p class="hint" style="margin:0">Touche un mot souligné en pointillés dans le contrôle pour voir sa définition. Tout est ici aussi.</p></div>
+    $("#viewLex").innerHTML = `<div class="step"><div class="step-h"><h3>Lexique de la clim</h3><span class="aside" id="lexCount"></span></div></div>
+      <div id="schemaSlot"></div>
       <div id="quizSlot">${quizHTML()}</div>
       <div class="lexbar"><label class="f" for="lexQ"><span>Chercher un mot</span><input class="i" id="lexQ" type="search" placeholder="condensats, R32, évasement…" autocomplete="off" value="${esc(lexFilter.q)}"></label>
        <div class="chips" role="group" aria-label="Niveau">${[[0, "Tous"], [1, "●○○ Débutant"], [2, "●●○ Pro"], [3, "●●● Expert"]].map(([k, l]) => `<button type="button" data-lv="${k}" class="${lexFilter.lv === k ? "on" : ""}" aria-pressed="${lexFilter.lv === k}">${l}</button>`).join("")}</div></div>
       <div id="lexList"></div>`;
+    if (window.CC_SCHEMA) window.CC_SCHEMA.mount($("#schemaSlot"), { openTerm, lexify: t => lexify(t), hasTerm: c => !!LX[c] });
     renderLex();
   }
+
+  /* ---------- La base : appareils, fluides, règles (js/donnees.js) ---------- */
+  const DB = window.CC_DATA || { modeles: [], fluides: [], pt: { tMin: -30, tMax: 60 }, regles: {} };
+  const normRef = v => String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  function matchModel(a) {
+    const refs = [a.refInt, a.refExt].map(normRef).filter(r => r.length >= 5); if (!refs.length) return null;
+    return DB.modeles.find(m => m.cles.some(k => refs.some(r => r.startsWith(k) || (r.length >= 7 && k.startsWith(r))))) || null;
+  }
+  const kw = n => n == null ? "–" : fmt(n, n % 1 ? 1 : 1);
+  const dash = v => v == null || v === "" ? "–" : v;
+  function lenBar(m) { // la longueur des liaisons en image : préchargé, puis charge en plus
+    if (!m.lMax) return "";
+    const W = 100, x = v => Math.max(0, Math.min(W, v / m.lMax * W));
+    const pre = m.lSansCharge ? Math.min(m.lSansCharge, m.lMax) : null;
+    return `<div class="lenbar" role="img" aria-label="Liaisons : ${m.lMin ? "de " + m.lMin + " " : ""}jusqu'à ${m.lMax} m${pre ? ", préchargé jusqu'à " + pre + " m" : ""}">
+      <div class="lb-track">${m.lMin ? `<i class="lb-min" style="width:${x(m.lMin)}%"></i>` : ""}<i class="lb-pre" style="left:${x(m.lMin || 0)}%;width:${x((pre || m.lMax)) - x(m.lMin || 0)}%"></i>${pre && pre < m.lMax ? `<i class="lb-add" style="left:${x(pre)}%;width:${W - x(pre)}%"></i>` : ""}</div>
+      <div class="lb-lab"><span>${m.lMin ? m.lMin + " m mini" : "0"}</span>${pre && pre < m.lMax ? `<span style="left:${x(pre)}%">${fmt(pre, pre % 1 ? 1 : 0)} m</span>` : ""}<span class="r">${m.lMax} m maxi</span></div>
+      <div class="lb-leg"><span><i class="lb-pre"></i>déjà chargé</span>${pre && pre < m.lMax ? `<span><i class="lb-add"></i>${m.gParM ? "+ " + m.gParM + " g par mètre" : "charge en plus (notice)"}</span>` : ""}${m.deniv ? `<span>dénivelé ${m.deniv} m maxi</span>` : ""}</div></div>`;
+  }
+  function modelPoints(m) {
+    const out = [];
+    if (m.lMax) out.push({ titre: "Longueur des liaisons", detail: `${m.lMin ? "Entre " + m.lMin + " et " : "Au plus "}${m.lMax} m (fiche ${m.marque}).` });
+    if (m.deniv) out.push({ titre: "Dénivelé entre les unités", detail: `${m.deniv} m au maximum entre l'unité intérieure et l'extérieure.` });
+    if (m.lSansCharge && m.lMax && m.lSansCharge < m.lMax) out.push({ titre: "Charge complémentaire", detail: `Au-delà de ${fmt(m.lSansCharge, m.lSansCharge % 1 ? 1 : 0)} m de liaisons, ${m.gParM ? m.gParM + " g de fluide par mètre en plus" : "une charge en plus (voir la notice)"}, à inscrire sur l'étiquette.` });
+    if (m.liq && m.gaz) out.push({ titre: "Diamètres des liaisons", detail: `Liquide ${m.liq}, gaz ${m.gaz}.` });
+    if (m.type === "cassette") out.push({ titre: "Trappe et relevage des condensats", detail: "Trappe d'accès dans le faux plafond, pompe de relevage qui marche (test à l'eau)." });
+    return out.map(p => Object.assign(p, { s: "", note: "" }));
+  }
+  function fillFromBase(m) {
+    const a = S.appareil; const put = (k, v) => { if (v != null && v !== "" && !String(a[k] || "").trim()) a[k] = String(v); };
+    put("marque", m.marque); put("gamme", m.gamme); put("refInt", m.refInt); put("refExt", m.refExt); put("type", m.type);
+    put("pFroid", m.pFroid); put("pChaud", m.pChaud); put("fluide", m.fluide); put("charge", m.charge);
+    put("bruitFicheInt", m.bruitInt ? m.bruitInt[1] : null); put("bruitFicheExt", m.bruitExt);
+    a.source = "base"; a.baseId = m.id; if (m.note && !(a.remarques || "").includes(m.note)) a.remarques = ((a.remarques || "") + " " + m.note).trim();
+    const seen = new Set(S.specifiques.map(p => p.titre.toLowerCase()));
+    modelPoints(m).forEach(p => { if (!seen.has(p.titre.toLowerCase()) && S.specifiques.length < 12) S.specifiques.push(p); });
+  }
+  function baseMatchHTML() {
+    const m = matchModel(S.appareil); if (!m) return "";
+    const done = S.appareil.baseId === m.id;
+    return `<div class="bmatch${done ? " done" : ""}"><div><span class="bm-k">${done ? "Rempli depuis la base" : "Trouvé dans la base"}</span><b>${esc(m.marque)} · ${esc(m.gamme)}</b><span class="bm-r">${esc(m.refInt)} / ${esc(m.refExt)} · ${kw(m.pFroid)} kW · ${esc(m.fluide)}</span></div>${done ? "" : `<button class="btn primary small" type="button" data-act="base-fill" data-id="${esc(m.id)}">Remplir</button>`}</div>`;
+  }
+  let base = { tab: "app", q: "", marque: "", open: "", fl: "R32", t: 7, pIn: "", charge: "" };
+  function satP(f, t, dew) { const i = Math.round(t) - DB.pt.tMin; const a = dew && f.rosee ? f.rosee : f.bulle; return a && a[i] != null ? a[i] : null; }
+  function satT(f, pAbs, dew) { const a = dew && f.rosee ? f.rosee : f.bulle; if (!a) return null; // interpolation dans la table
+    for (let i = 1; i < a.length; i++) if (a[i] >= pAbs) { const k = (pAbs - a[i - 1]) / (a[i] - a[i - 1]); return DB.pt.tMin + i - 1 + k; } return null; }
+  function baseAppHTML() {
+    const q = normRef(base.q), qs = base.q.trim().toLowerCase();
+    const marques = [...new Set(DB.modeles.map(m => m.marque))];
+    const list = DB.modeles.filter(m => (!base.marque || m.marque === base.marque) && (!qs || [m.marque, m.gamme, m.type].join(" ").toLowerCase().includes(qs) || (q.length >= 3 && [m.refInt, m.refExt].some(r => normRef(r).includes(q)))));
+    const row = m => { const open = base.open === m.id;
+      const cell = (l, v) => `<div><span>${l}</span><b>${v}</b></div>`;
+      return `<div class="mrow${open ? " open" : ""}"><button type="button" class="mr-h" data-bopen="${esc(m.id)}" aria-expanded="${open}"><span class="mr-l"><span class="mr-m">${esc(m.marque)}</span><b>${esc(m.gamme)}</b><span class="mr-r">${esc(m.refInt)} / ${esc(m.refExt)}</span></span><span class="mr-k">${kw(m.pFroid)}<small>kW</small></span></button>
+      ${open ? `<div class="mr-d">${lenBar(m)}<div class="specs">
+        ${cell("Froid / chaud", kw(m.pFroid) + " / " + kw(m.pChaud) + " kW")}${cell("Fluide", esc(m.fluide) + (m.charge ? " · " + fmt(m.charge, 2) + " kg" : ""))}
+        ${cell("Bruit intérieur", m.bruitInt ? m.bruitInt[0] + " à " + m.bruitInt[1] + " dB(A)" : "–")}${cell("Bruit extérieur", m.bruitExt ? m.bruitExt + " dB(A)" : "–")}
+        ${cell("SEER / SCOP", m.seer ? fmt(m.seer, 2).replace(/,?0+$/, "") + " / " + fmt(m.scop, 1) : "–")}${cell("Classe", dash(m.classe))}
+        ${cell("Liaisons ⌀", m.liq ? esc(m.liq) + " · " + esc(m.gaz) : "–")}${cell("Type", esc(cap(m.type)))}
+        ${cell("Dehors, froid", m.plageFroid ? esc(m.plageFroid) + " °C" : "–")}${cell("Dehors, chaud", m.plageChaud ? esc(m.plageChaud) + " °C" : "–")}</div>
+        ${m.note ? `<p class="mr-note">${esc(m.note)}</p>` : ""}
+        <div class="row"><button class="btn primary" type="button" data-act="base-use" data-id="${esc(m.id)}">Utiliser pour mon contrôle</button><a class="btn ghost small" href="${esc(m.source)}" target="_blank" rel="noopener">Fiche du fabricant</a></div></div>` : ""}</div>`; };
+    return `<label class="f" for="baseQ"><span>Chercher un appareil</span><input class="i" id="baseQ" type="search" placeholder="FTXM25, Takao, cassette…" autocomplete="off" value="${esc(base.q)}"></label>
+      <div class="chips" role="group" aria-label="Marque" style="margin-top:12px">${["", ...marques].map(k => `<button type="button" data-bmarque="${esc(k)}" class="${base.marque === k ? "on" : ""}" aria-pressed="${base.marque === k}">${k ? esc(k.replace(" Electric", "")) : "Toutes"}</button>`).join("")}</div>
+      <div id="baseList">${list.length ? list.map(row).join("") : `<div class="hist-empty"><b>Pas encore dans la base</b>Note la référence : on l'ajoutera.</div>`}</div>`;
+  }
+  function ptHTML() {
+    const f = DB.fluides.find(x => x.code === base.fl) || DB.fluides[0]; if (!f) return "";
+    const t = base.t, pb = satP(f, t), pd = satP(f, t, true);
+    const pin = num(base.pIn); const tb = pin != null ? satT(f, pin + 1.013) : null, td = pin != null && f.rosee ? satT(f, pin + 1.013, true) : null;
+    const rel = v => v == null ? "–" : fmt(v - 1.013, 1);
+    return `<div class="ptc"><div class="pt-big"><span class="pt-t">${t > 0 ? "+" : ""}${t} °C</span><span class="pt-eq">⇄</span><span class="pt-p">${rel(pb)}<small> bar</small></span></div>
+      <p class="pt-sub">${f.rosee ? `bulle ${rel(pb)} · rosée ${rel(pd)} bar (mélange à glissement)` : `pression relative · ${fmt(pb, 1)} bar absolu`}</p>
+      <input type="range" id="ptT" min="${DB.pt.tMin}" max="${DB.pt.tMax}" step="1" value="${t}" aria-label="Température de saturation">
+      <div class="pt-sc"><span>${DB.pt.tMin} °C</span><span>0</span><span>+${DB.pt.tMax} °C</span></div>
+      <label class="f" for="ptP" style="margin-top:14px"><span>Pression lue au manomètre</span><div class="unit"><input class="i" id="ptP" inputmode="decimal" placeholder="9,1" value="${esc(base.pIn)}"><em>bar</em></div></label>
+      <p class="pt-res" id="ptRes">${pin == null ? "" : tb == null ? "Hors de la table" : `Le fluide s'évapore ou se condense à ${fmt(tb, 1)} °C${td != null ? " (rosée " + fmt(td, 1) + " °C)" : ""}`}</p></div>`;
+  }
+  function baseFluHTML() {
+    const max = Math.max(...DB.fluides.map(f => f.prp));
+    const f = DB.fluides.find(x => x.code === base.fl) || DB.fluides[0];
+    return `<div class="chips" role="group" aria-label="Fluide">${DB.fluides.map(x => `<button type="button" data-bfl="${x.code}" class="${base.fl === x.code ? "on" : ""}" aria-pressed="${base.fl === x.code}">${x.code}</button>`).join("")}</div>
+      <div id="ptSlot">${ptHTML()}</div>
+      ${f ? `<div class="flc"><div class="fl-h"><b>${esc(f.nom)}</b><span class="fl-cl cl-${f.classe.replace(/\W/g, "")}">${f.classe}</span></div><p>${esc(f.usage)}</p><p class="mr-note">${esc(f.statut)}</p>
+        <p class="fl-co2">1 kg = ${String(+(f.prp / 1000).toFixed(3)).replace(".", ",")} t éq. CO2</p></div>` : ""}
+      <div class="subh">Impact climat (PRP)</div>
+      <div class="prp">${DB.fluides.slice().sort((a, b) => b.prp - a.prp).map(x => `<div class="prp-r${x.code === base.fl ? " on" : ""}"><span>${x.code}</span><i style="width:${Math.max(.6, x.prp / max * 100)}%;background:${x.couleur}"></i><b>${x.prp.toLocaleString("fr-FR")}</b></div>`).join("")}</div>
+      <p class="hint">PRP sur 100 ans (4e rapport du GIEC, celui du règlement F-gas). Tables pression-température calculées avec CoolProp.</p>`;
+  }
+  function fgasHTML() {
+    const f = DB.fluides.find(x => x.code === base.fl) || DB.fluides[0]; const R = DB.regles;
+    const ch = num(base.charge !== "" ? base.charge : S.appareil.charge);
+    const t = ch != null && f ? ch * f.prp / 1000 : null;
+    const lvl = t == null ? null : R.etancheite.find(r => t >= r.min && (r.max == null || t < r.max));
+    const seuil = f && f.prp ? 5000 / f.prp : null;
+    return `<div class="fgc"><div class="grid2"><label class="f" for="fgCh"><span>Charge de ${esc(f.code)}</span><div class="unit"><input class="i" id="fgCh" inputmode="decimal" placeholder="0,8" value="${esc(base.charge !== "" ? base.charge : S.appareil.charge || "")}"><em>kg</em></div></label>
+      <div class="fg-t"><span>Équivalent CO2</span><b>${t == null ? "–" : fmt(t, t < 1 ? 2 : 1) + " t"}</b></div></div>
+      <p class="fg-r" id="fgRes">${lvl ? esc(lvl.txt) : "Indique la charge (plaque de l'unité extérieure)."}</p>
+      ${seuil && seuil < 1000 ? `<p class="hint">Avec du ${esc(f.code)}, le contrôle périodique commence à ${fmt(seuil, 1)} kg.</p>` : ""}</div>`;
+  }
+  function baseRegHTML() {
+    const R = DB.regles; const y = new Date().getFullYear();
+    const pose = S.chantier.datePose ? new Date(S.chantier.datePose + "T12:00:00") : null;
+    const fin = n => { if (!pose || !n) return ""; const d = new Date(pose); d.setFullYear(d.getFullYear() + n); return `<span class="${d < new Date() ? "past" : ""}">${d < new Date() ? "fini le " : "jusqu'au "}${d.toLocaleDateString("fr-FR")}</span>`; };
+    return `<div class="subh">Contrôle d'étanchéité</div>
+      <div class="chips" role="group" aria-label="Fluide">${DB.fluides.filter(x => x.prp > 100).map(x => `<button type="button" data-bfl="${x.code}" class="${base.fl === x.code ? "on" : ""}" aria-pressed="${base.fl === x.code}">${x.code}</button>`).join("")}</div>
+      <div id="fgSlot">${fgasHTML()}</div>
+      <div class="ladder">${R.etancheite.map(r => `<div><b>${r.max == null ? r.min + " t et +" : r.min + " à " + r.max + " t"}</b><span>${r.freq ? "tous les " + r.freq + " mois" : "pas de contrôle"}</span></div>`).join("")}</div>
+      <p class="hint">${esc(R.hermetique || "")}</p>
+      <div class="subh">Le calendrier F-gas</div>
+      <div class="tl">${(R.calendrier || []).map(c => `<div class="tl-i${c.an < y ? " past" : c.an <= y + 3 ? " soon" : ""}"><b>${c.an}</b><p>${esc(c.txt)}</p></div>`).join("")}</div>
+      <p class="hint">${esc(R.entretien || "")}</p>
+      <div class="subh">Les garanties${pose ? "" : ""}</div>
+      ${(R.garanties || []).map(g => `<div class="rg"><b>${g.ans ? g.ans + " an" + (g.ans > 1 ? "s" : "") : "Marque"}</b><div><span class="rg-t">${esc(g.t)}</span>${fin(g.ans)}<p>${esc(g.d)}</p></div></div>`).join("")}
+      <div class="subh">En France</div>
+      ${(R.france || []).map(g => `<div class="rg"><b>·</b><div><span class="rg-t">${esc(g.t)}</span><p>${lexify(g.d)}</p></div></div>`).join("")}
+      <div class="subh">Bruit chez le voisin</div><p class="rg-p">${lexify(R.bruit || "")}</p>
+      <p class="hint">Sources : règlement (UE) 2024/573, Commission européenne, DREAL Occitanie, fiches des fabricants.</p>`;
+  }
+  function renderBase() {
+    const el = $("#viewBase"); if (!el) return;
+    const tabs = [["app", "Appareils"], ["flu", "Fluides"], ["reg", "Règles"]];
+    el.innerHTML = `<div class="step"><div class="step-h"><h3>La base</h3><span class="aside">${DB.modeles.length} appareils · ${DB.fluides.length} fluides</span></div>
+      <div class="seg bseg" role="group" aria-label="Rubrique">${tabs.map(([k, l]) => `<button type="button" data-btab="${k}" class="${base.tab === k ? "on" : ""}" aria-pressed="${base.tab === k}">${l}</button>`).join("")}</div>
+      <div id="baseBody" style="margin-top:16px">${base.tab === "app" ? baseAppHTML() : base.tab === "flu" ? baseFluHTML() : baseRegHTML()}</div></div>`;
+  }
+  function renderBaseList() { const l = $("#baseList"); if (!l) return renderBase(); const tmp = document.createElement("div"); tmp.innerHTML = baseAppHTML(); l.replaceWith(tmp.querySelector("#baseList")); }
 
   /* ---------- Historique ---------- */
   let hist = { state: "idle", docs: [] };
   function showView(v, keep) {
-    view = v; ["ctrl", "hist", "lex"].forEach(k => { $("#view" + k[0].toUpperCase() + k.slice(1)).hidden = v !== k; $("#tab" + k[0].toUpperCase() + k.slice(1)).classList.toggle("on", v === k); $("#tab" + k[0].toUpperCase() + k.slice(1)).setAttribute("aria-pressed", v === k); });
+    view = v; ["ctrl", "hist", "lex", "base"].forEach(k => { $("#view" + k[0].toUpperCase() + k.slice(1)).hidden = v !== k; $("#tab" + k[0].toUpperCase() + k.slice(1)).classList.toggle("on", v === k); $("#tab" + k[0].toUpperCase() + k.slice(1)).setAttribute("aria-pressed", v === k); });
     if (!keep) window.scrollTo(0, 0);
   }
   async function loadHist() {
@@ -428,7 +538,7 @@
     catch (e) { done = true; clearTimeout(timer); hist.state = "err"; }
     renderHist();
   }
-  function aboutHTML() { return `<p class="about">${esc(BRAND.name)} ${esc(CFG.appVersion || "")} · check-list du ${esc(CL.version)} · lexique ${L.termes.length} mots<br>${P.mode === "site" ? "Tes contrôles restent sur ce téléphone, même sans réseau." : ""}</p>`; }
+  function aboutHTML() { return `<p class="about">${esc(BRAND.name)} ${esc(CFG.appVersion || "")}</p>`; }
   function renderHist() {
     const el = $("#viewHist"); const local = P.store && P.store.kind === "local";
     const head = `<div class="step"><div class="step-h"><h3>Contrôles enregistrés</h3><span class="aside">${hist.state === "ok" ? hist.docs.length : ""}</span></div>
@@ -436,7 +546,7 @@
     if (hist.state === "loading" || hist.state === "idle") { el.innerHTML = head + `<div class="hist-empty">Chargement…</div>` + aboutHTML(); return; }
     if (hist.state === "nodb") { el.innerHTML = head + `<div class="hist-empty"><b>Historique indisponible ici</b>Ton brouillon reste gardé sur ce téléphone.</div>` + aboutHTML(); return; }
     if (hist.state === "timeout" || hist.state === "err") { el.innerHTML = head + `<div class="hist-empty"><b>Historique pas chargé</b>Rouvre cet onglet dans un moment.</div>` + aboutHTML(); return; }
-    if (!hist.docs.length) { el.innerHTML = head + `<div class="hist-empty"><b>Aucun contrôle pour l'instant</b>Tes contrôles apparaissent ici dès que tu en remplis un : ils s'enregistrent tout seuls.</div>` + aboutHTML(); return; }
+    if (!hist.docs.length) { el.innerHTML = head + `<div class="hist-empty"><b>Aucun contrôle pour l'instant</b></div>` + aboutHTML(); return; }
     el.innerHTML = head + hist.docs.map(d => { const y = synth(Object.assign(blank(), d)); const a = d.appareil || {};
       return `<div class="hcard"><div class="l1"><b>${esc(d.chantier?.client || "Sans nom")}</b><span class="pill ${y.v.st}">${y.v.t}</span></div>
       <div class="meta">${frDate(d.chantier?.date)} · ${esc([a.marque, a.refInt || a.refExt].filter(Boolean).join(" ") || "appareil ?")} · ${y.done}/${y.total} points · ${y.defs.length} défaut${y.defs.length > 1 ? "s" : ""}</div>
@@ -477,7 +587,7 @@
   const RULES = `Règles :
 - Recopie exactement ce qui est écrit sur la plaque (référence, fluide, charge, puissances). N'invente rien : mets null ou "" si tu ne sais pas.
 - Si la plaque est celle d'une unité extérieure, déduis si possible la référence intérieure associée (et inversement), seulement si tu en es sûr.
-- bruit_int_db : pression sonore de l'unité intérieure en petite vitesse d'après la fiche technique ; bruit_ext_db : pression sonore de l'unité extérieure en froid. Donne-les seulement si tu connais ce modèle, sinon null.
+- bruit_int_db : pression sonore de l'unité intérieure en grande vitesse (froid) d'après la fiche technique ; bruit_ext_db : pression sonore de l'unité extérieure en froid. Donne-les seulement si tu connais ce modèle, sinon null.
 - points_specifiques : 4 à 6 points de pose propres à ce modèle ou à cette gamme (longueur min et max des liaisons, dénivelé max, charge complémentaire au-delà de quelle longueur, dégagements, particularités de la gamme, codes erreur fréquents). Titre court (6 mots max). Détail en une phrase avec les valeurs chiffrées. Termine chaque détail tiré de ta mémoire par « (à confirmer dans la notice d'installation) ».
 - La plaque d'une unité intérieure (cassette, gainable, murale de gamme pro) indique souvent la charge vide (« - kg » ou « -t CO2 eq. ») : c'est normal, la charge est sur l'unité extérieure et l'installateur doit inscrire la charge totale sur l'étiquette. Dans ce cas, mets charge_kg à null, dis-le dans remarques et ajoute le point « Relever la charge sur l'unité extérieure ».
 - Ajoute aussi aux points_specifiques ce que la plaque impose : fluide inflammable (R32 classe A2L, R290) → surface minimale de la pièce selon la charge ; indice IPX0 → unité à l'abri de l'eau ; cassette ou gainable → trappe d'accès, pompe de relevage, raccords de condensats dans le faux plafond.
@@ -521,7 +631,7 @@
 
   /* ---------- Rapport Word ---------- */
   async function exportDocx(btn) {
-    const miss = missingList(S); if (miss.length && !S.example) { toast("Il reste " + miss.length + " élément" + (miss.length > 1 ? "s" : "")); goTo(miss[0].go); return; }
+    const miss = missingList(S); if (miss.length) { toast("Il reste " + miss.length + " élément" + (miss.length > 1 ? "s" : "")); goTo(miss[0].go); return; }
     btn.disabled = true; const old = btn.textContent; btn.textContent = "Préparation du rapport…";
     try { const blob = await window.CC_REPORT.build(S, { synth, visibleGroups, garantieFor: s => garantieTxt(s), frDate });
       const name = ("controle-clim-" + (S.chantier.client || "client") + "-" + (S.chantier.date || today())).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/-$/, "") + ".docx";
@@ -536,6 +646,10 @@
     if (t.dataset.bind) { setPath(S, t.dataset.bind, t.value); if (t.dataset.bind === "chantier.technicien") lsSetJ("cc-tech", t.value); touch(); refreshLive(); }
     else if (t.dataset.note) { const pt = ptMut(t.dataset.note); pt.note = t.value; touch(); if (!FM) { const v = $("#verdict"); if (v) v.outerHTML = verdictHTML(); } const mi = $("#missing"); if (mi) mi.outerHTML = missingHTML(); $("#progSlot").innerHTML = progHTML(); }
     else if (t.id === "lexQ") { lexFilter.q = t.value; renderLex(); }
+    else if (t.id === "baseQ") { base.q = t.value; renderBaseList(); }
+    else if (t.id === "ptT") { base.t = +t.value; const sl = $("#ptSlot"); if (sl) { const v = t.value; const tmp = document.createElement("div"); tmp.innerHTML = ptHTML(); sl.querySelector(".pt-big").replaceWith(tmp.querySelector(".pt-big")); sl.querySelector(".pt-sub").replaceWith(tmp.querySelector(".pt-sub")); void v; } }
+    else if (t.id === "ptP") { base.pIn = t.value; const tmp = document.createElement("div"); tmp.innerHTML = ptHTML(); const r = $("#ptRes"); if (r) r.replaceWith(tmp.querySelector("#ptRes")); }
+    else if (t.id === "fgCh") { base.charge = t.value; const tmp = document.createElement("div"); tmp.innerHTML = fgasHTML(); ["#fgRes", ".fg-t"].forEach(q => { const o = document.querySelector("#fgSlot " + q), n = tmp.querySelector(q); if (o && n) o.replaceWith(n); }); }
   });
   document.addEventListener("change", e => { const t = e.target; if (t.dataset && (t.dataset.bind === "appareil.type" || t.dataset.bind === "appareil.fluide")) keepScroll(renderCtrl); });
   document.addEventListener("click", async e => {
@@ -555,7 +669,11 @@
     if (b.dataset.delph) { const [id, i] = b.dataset.delph.split(":"); S.points[id].photos.splice(+i, 1); touch(); if (FM) renderField(); else keepScroll(renderCtrl); return; }
     if (b.dataset.go) { goTo(b.dataset.go); return; }
     if (b.id === "prog") { const miss = missingList(S); goTo(miss.length ? miss[0].go : "st5"); return; }
-    if (b.dataset.lv !== undefined) { lexFilter.lv = +b.dataset.lv; renderLexView(); return; }
+    if (b.dataset.lv !== undefined) { lexFilter.lv = +b.dataset.lv; document.querySelectorAll("[data-lv]").forEach(x => { const on = +x.dataset.lv === lexFilter.lv; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); renderLex(); return; }
+    if (b.dataset.btab) { base.tab = b.dataset.btab; renderBase(); return; }
+    if (b.dataset.bmarque !== undefined) { base.marque = b.dataset.bmarque; renderBase(); return; }
+    if (b.dataset.bopen) { base.open = base.open === b.dataset.bopen ? "" : b.dataset.bopen; renderBaseList(); const r = document.querySelector(`[data-bopen="${base.open}"]`); r && base.open && r.scrollIntoView({ block: "nearest" }); return; }
+    if (b.dataset.bfl) { base.fl = b.dataset.bfl; renderBase(); return; }
     if (b.dataset.quiz !== undefined) { const v = b.dataset.quiz; const st = quizState();
       if (v === "again") { lsSetJ("cc-quiz", { day: dayKey(), ans: [] }); quizReveal = false; }
       else if (v === "next") { quizReveal = false; }
@@ -563,6 +681,7 @@
       $("#quizSlot").innerHTML = quizHTML(); const f = $("#quizSlot button:not([disabled])"); f && f.focus({ preventScroll: true }); return; }
     const act = b.dataset.act;
     if (act === "start") { S = blank(); dirty = false; lsSet(); renderCtrl(); window.scrollTo(0, 0); toast("Nouveau contrôle prêt"); }
+    if (act === "base-fill" || act === "base-use") { const m = DB.modeles.find(x => x.id === b.dataset.id); if (m) { if (act === "base-use") { if (S.appareil.baseId && S.appareil.baseId !== m.id) { ["marque", "gamme", "refInt", "refExt", "type", "pFroid", "pChaud", "fluide", "charge", "bruitFicheInt", "bruitFicheExt"].forEach(k => S.appareil[k] = ""); S.specifiques = S.specifiques.filter(p => p.s); } fillFromBase(m); touch(); showView("ctrl"); renderCtrl(); goTo("st2"); } else { fillFromBase(m); touch(); keepScroll(renderCtrl); } toast("Appareil rempli depuis la base"); } }
     if (act === "shoot") { plateSlot = 1; $("#filePlate").click(); }
     if (act === "pick") { plateSlot = 1; $("#filePlatePick").click(); }
     if (act === "shoot2") { plateSlot = 2; $("#filePlate").click(); }
@@ -579,14 +698,15 @@
   document.addEventListener("keydown", e => { if (FM && e.key === "Escape" && !document.querySelector(".scrim")) closeField(); });
   const NEW_LABEL = $("#btnNew").innerHTML;
   $("#btnNew").addEventListener("click", () => { const b = $("#btnNew");
-    const empty = !S.example && !S.chantier.client && !Object.keys(S.points).length && !S.appareil.refInt;
-    if (S.example || empty || b.dataset.armed || (P.store && !dirty && S.savedAt)) { delete b.dataset.armed; b.innerHTML = NEW_LABEL;
+    const empty = !S.chantier.client && !Object.keys(S.points).length && !S.appareil.refInt;
+    if (empty || b.dataset.armed || (P.store && !dirty && S.savedAt)) { delete b.dataset.armed; b.innerHTML = NEW_LABEL;
       S = blank(); dirty = false; lsSet(); showView("ctrl"); renderCtrl(); toast("Nouveau contrôle prêt"); }
     else { b.dataset.armed = "1"; b.textContent = P.store ? "Confirmer ?" : "Effacer le brouillon ?"; setTimeout(() => { delete b.dataset.armed; b.innerHTML = NEW_LABEL; }, 4000); }
   });
   $("#tabCtrl").addEventListener("click", () => showView("ctrl"));
   $("#tabHist").addEventListener("click", () => { if (dirty) persist(false); showView("hist"); loadHist(); });
   $("#tabLex").addEventListener("click", () => { showView("lex"); renderLexView(); });
+  $("#tabBase").addEventListener("click", () => { showView("base"); renderBase(); });
   let pendingDefect = null;
   $("#fileDefect").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f || !pendingDefect) return;
     const id = pendingDefect; pendingDefect = null; toast("Photo en cours d'ajout…");
@@ -596,7 +716,6 @@
   let plateSlot = 1;
   async function onPlate(e) { const f = e.target.files[0]; e.target.value = ""; if (!f) return; const slot = plateSlot; plateSlot = 1;
     let ph; try { ph = await downscale(f, 1600, .85); } catch (err) { aiMsg("err", "Impossible de lire cette photo. Réessaie avec une autre."); return; }
-    if (S.example) { S = blank(); dirty = false; }
     const key = slot === 2 && S.plate ? "plate2" : "plate";
     S[key] = { id: uid(), data: ph.data, w: ph.w, h: ph.h }; touch(); keepScroll(renderCtrl);
     P.keepPhoto(ph, S[key].id).then(st => { S[key] = st; lsSet(); touch(); });
@@ -626,11 +745,11 @@
   /* ---------- Démarrage ---------- */
   (async function boot() {
     const d = (() => { try { return JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { return null; } })();
-    S = d && d.id ? Object.assign(blank(), d) : example();
+    S = d && d.id && !d.example ? Object.assign(blank(), d) : blank();
     renderCtrl();
     await P.ready;
     if (P.store && d && d.id) { try { const all = await P.store.list(); const full = all.find(x => x.id === d.id); if (full && (full.updatedAt || 0) >= (S.updatedAt || 0)) S = Object.assign(blank(), full); } catch (e) { /* on garde le brouillon */ } }
     renderCtrl();
-    window.__cc = { get S() { return S; }, synth, missingList, buildDocx: s => window.CC_REPORT.build(s, { synth, visibleGroups, garantieFor: x => garantieTxt(x), frDate }), example, openTerm };
+    window.__cc = { get S() { return S; }, synth, missingList, buildDocx: s => window.CC_REPORT.build(s, { synth, visibleGroups, garantieFor: x => garantieTxt(x), frDate }), openTerm, matchModel, data: DB };
   })();
 })();

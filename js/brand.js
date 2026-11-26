@@ -15,9 +15,6 @@
     colors: { fg: "#efe9dc", accent: "#86d3bb", iconBg: "#121211", glow: "transparent" },
     // La voix : peu de mots (texte d'origine : nouveau texte ; "" efface)
     voix: {
-      "Exemple fictif.": "Exemple",
-      "Voici à quoi ressemble un contrôle rempli. Touche « Démarrer » pour un vrai contrôle.": "",
-      "Démarrer": "Je commence",
       "Identifier l'appareil": "Appareil",
       "Points de contrôle": "Points",
       "Mode terrain": "Un point à la fois",

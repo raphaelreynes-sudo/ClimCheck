@@ -4,6 +4,6 @@
                 Vide = pas d'IA : le technicien saisit la référence à la main.
                 (Dans claude.ai, l'IA marche sans ce réglage.) */
 window.CC_CONFIG = {
-  appVersion: "4.1.0",
+  appVersion: "4.2.0",
   aiEndpoint: ""
 };

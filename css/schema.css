@@ -1,0 +1,119 @@
+/* ClimCheck · le schéma de la clim (js/schema.js). Couleurs du fluide fixes, le reste suit la marque. */
+.sch{margin-top:28px}
+.sch-h h3{font-family:var(--f-display);font-weight:400;font-size:24px;margin:0 0 12px;letter-spacing:-.01em}
+.sch-ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sch-seg{display:inline-flex}
+.sch-seg button{white-space:nowrap;padding:8px 14px;min-height:40px;font-size:14px}
+.sch-fig{background:var(--panel);border-radius:var(--r);overflow:hidden;touch-action:manipulation}
+.sch-svg{display:block;width:100%;height:auto;font-family:var(--f-mono)}
+.sch-svg .z-in{fill:color-mix(in srgb,var(--panel2) 70%,var(--panel))}
+.sch-svg .z-out{fill:color-mix(in srgb,var(--ink) 55%,var(--panel))}
+.sch-svg .z-sol{fill:var(--panel2)}
+.sch-svg .mortar{stroke:var(--line);stroke-width:.6;opacity:.55}
+.sch-svg .hatch{stroke:var(--edge);stroke-width:.8}
+.sch-svg .sol{stroke:var(--edge);stroke-width:1}
+.sch-svg .zl{fill:var(--mute);font-size:8.5px;letter-spacing:.08em}
+.sch-svg .lab{fill:var(--mute);font-size:9.5px}
+.sch-svg .lab.sm{font-size:8px}
+.sch-svg .val{fill:var(--text);font-family:var(--f-display);font-size:15px}
+.sch-svg .val.sm{font-family:var(--f-mono);font-size:9px}
+.sch-svg .wall{fill:var(--panel2);stroke:var(--edge);stroke-width:.8}
+.sch-svg .hole{fill:var(--ink)}
+.sch-svg .sleeve{stroke:var(--mute);stroke-width:.8;fill:none}
+.sch-svg .air-in path,.sch-svg .air-o path{stroke:#9d978b;stroke-width:1.3;fill:none;stroke-dasharray:3 4;animation:schAir 1.6s linear infinite}
+.sch-svg .air-out path{fill:none;stroke-width:1.6;stroke-dasharray:3 4;animation:schAir 1.2s linear infinite}
+.sch-svg .plate{fill:var(--edge)}
+.sch-svg .body{fill:color-mix(in srgb,var(--ink) 70%,transparent)}
+.sch-svg .shell{fill:none;stroke:var(--text);stroke-width:1.3;opacity:.8;stroke-linejoin:round}
+.sch-svg .grid{stroke:var(--text);stroke-width:1;opacity:.5}
+.sch-svg .filter{fill:none;stroke:var(--mute);stroke-width:1.1;stroke-dasharray:2 2}
+.sch-svg .volute{fill:none;stroke:var(--edge);stroke-width:1.6;stroke-linecap:round}
+.sch-svg .fan-ring{fill:none;stroke:var(--mute);stroke-width:.8}
+.sch-svg .fan-bl{stroke:var(--text);stroke-width:1.2;opacity:.75;stroke-linecap:round}
+.sch-svg .hub,.sch-svg .hub2{fill:var(--panel2);stroke:var(--mute);stroke-width:.8}
+.sch-svg .tray{fill:none;stroke:var(--mute);stroke-width:1.3;stroke-linejoin:round}
+.sch-svg .sensor{fill:var(--heat)}
+.sch-svg .wire{stroke:var(--mute);stroke-width:.7}
+.sch-svg .bornier{fill:var(--panel2);stroke:var(--mute);stroke-width:.8}
+.sch-svg .flap{fill:none;stroke:var(--text);stroke-width:2.2;stroke-linecap:round}
+.sch-svg .cable{fill:none;stroke:#bdb6a8;stroke-width:1.2;stroke-linejoin:round;opacity:.85}
+.sch-svg .drain{fill:none;stroke:#6f6a61;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
+.sch-svg .drain.hid{stroke-width:1.6;stroke-dasharray:3 2;stroke:#8f8a80}
+.sch-svg .drip{fill:none;stroke:#d9d3c7;stroke-width:1.4;stroke-dasharray:1 9;stroke-linecap:round;animation:schDrip 1.8s linear infinite}
+.sch-svg .goul{fill:color-mix(in srgb,var(--text) 4%,transparent);stroke:var(--edge);stroke-width:1}
+.sch-svg .g-face{fill:var(--ink);stroke:var(--edge);stroke-width:1}
+.sch-svg .g-tick{stroke:var(--mute);stroke-width:.7}
+.sch-svg .ofins{stroke:var(--text);stroke-width:.5;opacity:.12}
+.sch-svg .part{stroke:var(--edge);stroke-width:1.2}
+.sch-svg .board{fill:#1f2523;stroke:var(--edge);stroke-width:.8}
+.sch-svg .board-l{stroke:var(--mute);stroke-width:.6;opacity:.7}
+.sch-svg .chip{fill:var(--panel2);stroke:var(--mute);stroke-width:.5}
+.sch-svg .acc,.sch-svg .compr{fill:#2a2926;stroke:var(--mute);stroke-width:1}
+.sch-svg .compr-l{stroke:var(--edge);stroke-width:.8}
+.sch-svg .v4{fill:#2a2926;stroke:var(--text);stroke-width:.9}
+.sch-svg .v4-coil{fill:var(--panel2);stroke:var(--mute);stroke-width:.7}
+.sch-svg .v4-in{fill:none;stroke:var(--heat);stroke-width:1.1}
+.sch-svg .eev{fill:#2a2926;stroke:var(--text);stroke-width:.8}
+.sch-svg .eev-c{fill:var(--panel2);stroke:var(--mute);stroke-width:.7}
+.sch-svg .valve{fill:#3a3833;stroke:var(--text);stroke-width:.8}
+.sch-svg .port{stroke:var(--text);stroke-width:1.2;fill:none}
+.sch-svg .helice path{fill:color-mix(in srgb,var(--text) 16%,transparent);stroke:var(--mute);stroke-width:.8}
+.sch-svg .grille circle,.sch-svg .grille path{fill:none;stroke:var(--text);stroke-width:.6;opacity:.22}
+.sch-svg .tag{fill:var(--ink);stroke:var(--edge);stroke-width:.6}
+.sch-svg .tag-t{fill:var(--text);font-size:7.5px}
+.sch-svg .plot{fill:#3d3b37;stroke:var(--mute);stroke-width:.6}
+.sch-svg .dalle{fill:var(--edge)}
+/* Le fluide */
+.sch-svg .seg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sch-svg .sheath{stroke:#34332f}
+.sch-svg .coil{stroke:#2b3531;stroke-width:10}
+.sch-svg .fins{stroke:var(--text);stroke-width:9;opacity:.18;stroke-dasharray:.7 2.3;stroke-linecap:butt!important}
+.sch-svg .core{stroke-width:2.4}
+.sch-svg .flow{stroke:#fff;stroke-width:1.4;opacity:.55;stroke-dasharray:1.5 7;animation:schFlow 1s linear infinite}
+.sch-svg .seg.rev .flow{animation-direction:reverse}
+.sch-svg .seg.hid .core{stroke-dasharray:4 3;opacity:.7}
+.sch-svg .seg.hid .flow{opacity:.3}
+.sch-svg.cyc .seg{transition:opacity .25s}
+.sch-svg.cyc .seg.off{opacity:.18}
+.sch-svg.cyc .seg.on .core{stroke-width:3.2}
+/* Rotations */
+.sch-svg .spin{transform-box:fill-box;transform-origin:center;animation:schSpin 1.4s linear infinite}
+.sch-svg .spin.helice{animation-duration:2.2s}
+.sch-svg.mode-chaud .spin.turb{animation-direction:normal}
+/* Numéros */
+.sch-svg .pin{cursor:pointer;outline:none}
+.sch-svg .pin .hit{fill:transparent}
+.sch-svg .pin .dot{fill:var(--ink);stroke:var(--heat);stroke-width:1.2}
+.sch-svg .pin .num{fill:var(--heat);font-size:8.5px;text-anchor:middle;font-weight:500;pointer-events:none}
+.sch-svg .pin .lead{stroke:var(--heat);stroke-width:.8;stroke-dasharray:2 2;opacity:.7}
+.sch-svg .pin .lead-dot{fill:var(--heat)}
+.sch-svg .pin.on .dot,.sch-svg .pin:focus-visible .dot{fill:var(--heat)}
+.sch-svg .pin.on .num,.sch-svg .pin:focus-visible .num{fill:var(--on-heat)}
+.sch-svg .pin .ring{fill:none;stroke:var(--heat);stroke-width:1.2;stroke-dasharray:3 3;transform-box:fill-box;transform-origin:center;animation:schSpin 6s linear infinite}
+@keyframes schFlow{to{stroke-dashoffset:-8.5}}
+@keyframes schAir{to{stroke-dashoffset:-7}}
+@keyframes schDrip{to{stroke-dashoffset:-10}}
+@keyframes schSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sch-svg *{animation:none!important}}
+/* Légende et fiche */
+.sch-leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:12px 0 4px;font-size:12px;color:var(--mute)}
+.sch-leg span{display:flex;align-items:center;gap:8px;line-height:1.25}
+.sch-leg i{flex:0 0 18px;height:3px;border-radius:2px}
+.sch-card{margin-top:12px;background:var(--panel);border-radius:var(--r);padding:16px}
+.sch-card.sch-hint{padding:12px 16px}.sch-card.sch-hint p{margin:0;color:var(--mute);font-style:italic}
+.sch-ch{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.sch-n{flex:0 0 30px;height:30px;border-radius:999px;border:1px solid var(--heat);color:var(--heat);display:grid;place-items:center;font-family:var(--f-mono);font-size:13px}
+.sch-ch h4{margin:0;font-family:var(--f-display);font-style:italic;font-weight:400;font-size:20px;line-height:1.15}
+.sch-z,.sch-v{font-family:var(--f-mono);font-size:11px;color:var(--mute)}
+.sch-v{color:var(--heat)}
+.sch-card p{margin:8px 0;font-size:15px;line-height:1.45}
+.sch-ctl{border-left:1px solid var(--heat);padding-left:12px;color:var(--mute)}
+.sch-ctl b{display:block;color:var(--heat);font-weight:400;font-style:italic;font-size:12.5px;margin-bottom:2px}
+.sch-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.sch-nav .btn[aria-label]{min-width:44px;justify-content:center}
+.sch-dots{display:flex;gap:6px}.sch-dots i{width:6px;height:6px;border-radius:999px;background:var(--edge)}.sch-dots i.on{background:var(--heat)}
+.sch-all{margin-top:12px}
+.sch-all summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0}
+.sch-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:6px}
+.sch-list button{display:flex;gap:8px;align-items:baseline;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);color:var(--text);font:inherit;font-size:13.5px;padding:8px 0;cursor:pointer}
+.sch-list b{font-family:var(--f-mono);font-weight:400;color:var(--heat);font-size:11px;min-width:16px}

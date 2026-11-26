@@ -1,9 +1,9 @@
-/* ClimCheck · lexique de la clim (55 mots, 6 parcours, quiz)
+/* ClimCheck · lexique de la clim (62 mots, 6 parcours, quiz)
    Source : Lexique de la clim, version du 25/11/2026.
    Pour AJOUTER un mot : copie un objet de « termes » (code court, niveau 1 à 3, terme, def, chantier, climcheck, section 01 à 06).
    Pour qu'il soit souligné dans la check-list : ajoute une ligne dans « mots » : [expression régulière, code]. */
 window.CC_LEXIQUE = {
- "version": "2026-11-25",
+ "version": "2026-11-26",
  "sections": {
   "01": "Les appareils",
   "02": "Le cycle frigorifique",
@@ -91,6 +91,51 @@ window.CC_LEXIQUE = {
    "climcheck": "hors de ta cible principale : pas de liaisons ni de fluide manipulé à la pose."
   },
   {
+   "code": "TURB",
+   "niveau": 1,
+   "terme": "Turbine (ventilateur tangentiel)",
+   "def": "Le long cylindre à petites pales de l'unité intérieure. Il aspire l'air de la pièce à travers l'échangeur et le souffle par le bas.",
+   "section": "01",
+   "chantier": "« la turbine, le tangentiel »",
+   "climcheck": "aucun frottement ni vibration, à toutes les vitesses."
+  },
+  {
+   "code": "FILTRE",
+   "niveau": 1,
+   "terme": "Filtres à air",
+   "def": "Les grilles fines derrière la façade de l'unité intérieure. Elles arrêtent la poussière avant l'échangeur et se nettoient à l'eau.",
+   "section": "01",
+   "chantier": "« les filtres, les grilles »",
+   "climcheck": "présents, propres et bien en place : un filtre sale fait baisser le ΔT."
+  },
+  {
+   "code": "VOLET",
+   "niveau": 1,
+   "terme": "Volet de soufflage",
+   "def": "La lame motorisée qui oriente l'air soufflé : vers le haut en froid, vers le bas en chaud.",
+   "section": "01",
+   "chantier": "« le volet, le flap, le balayage »",
+   "climcheck": "il balaie sans à-coups et se ferme à l'arrêt."
+  },
+  {
+   "code": "SONDE",
+   "niveau": 2,
+   "terme": "Sonde de température (thermistance)",
+   "def": "Un petit capteur de température. L'unité intérieure en a une dans l'air aspiré (sonde de reprise) et d'autres sur les tubes : la carte s'en sert pour régler la clim.",
+   "section": "01",
+   "chantier": "« la sonde d'ambiance, la sonde de reprise »",
+   "climcheck": "prendre la température de reprise au même endroit que la sonde, à l'entrée d'air."
+  },
+  {
+   "code": "HÉLICE",
+   "niveau": 1,
+   "terme": "Ventilateur hélice",
+   "def": "La grande hélice de l'unité extérieure. Elle pousse l'air du dehors à travers l'échangeur extérieur.",
+   "section": "01",
+   "chantier": "« l'hélice, le moto-ventilateur »",
+   "climcheck": "tourne librement, grille en place, rien devant l'unité."
+  },
+  {
    "code": "FLUIDE",
    "niveau": 1,
    "terme": "Fluide frigorigène",
@@ -157,6 +202,24 @@ window.CC_LEXIQUE = {
    "section": "02",
    "chantier": "« les liaisons, les lignes »",
    "climcheck": "longueur et dénivelé dans les limites de la notice, pas de tube écrasé ou plié."
+  },
+  {
+   "code": "V4V",
+   "niveau": 2,
+   "terme": "Vanne 4 voies (vanne d'inversion)",
+   "def": "La vanne de l'unité extérieure qui inverse le chemin du fluide. C'est elle qui fait passer une clim réversible du froid au chaud, avec un petit claquement.",
+   "section": "02",
+   "chantier": "« la 4 voies, la V4V »",
+   "climcheck": "tester le froid ET le chaud : si un seul mode marche, la vanne est suspecte."
+  },
+  {
+   "code": "BOUT.",
+   "niveau": 3,
+   "terme": "Bouteille anti-coup de liquide",
+   "def": "Un petit réservoir juste avant l'aspiration du compresseur. Il retient le liquide pour que le compresseur n'aspire que du gaz : du liquide le casserait.",
+   "section": "02",
+   "chantier": "« la bouteille, l'accumulateur »",
+   "alias": "accumulateur"
   },
   {
    "code": "R32",
@@ -684,6 +747,10 @@ window.CC_LEXIQUE = {
  },
  "mots": [
   [
+   "vannes? (?:4|quatre) voies",
+   "V4V"
+  ],
+  [
    "unités? extérieures?",
    "UE"
   ],
@@ -874,6 +941,30 @@ window.CC_LEXIQUE = {
   [
    "RGE",
    "RGE"
+  ],
+  [
+   "turbines?",
+   "TURB"
+  ],
+  [
+   "filtres?",
+   "FILTRE"
+  ],
+  [
+   "volets?(?: de soufflage)?",
+   "VOLET"
+  ],
+  [
+   "sondes?(?: de reprise)?|thermistances?",
+   "SONDE"
+  ],
+  [
+   "hélices?",
+   "HÉLICE"
+  ],
+  [
+   "bouteilles? anti-coup de liquide",
+   "BOUT."
   ]
  ]
 };

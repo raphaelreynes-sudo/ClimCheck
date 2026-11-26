@@ -267,3 +267,17 @@ input.i:focus,select.i:focus,textarea.i:focus{outline:none;border-color:var(--fr
 .saved{font-family:var(--f-mono);font-size:11px;color:var(--mute);text-align:center;margin-top:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.scan.busy .beam{top:50%}}
+
+/* Réglages venant de la marque (brand.css). Valeurs par défaut = thème d'origine. */
+.logo .mark{background:var(--mark-bg,var(--panel))}
+.logo b span{color:var(--name-accent,var(--frost));background:var(--name-accent-bg,transparent);padding:var(--name-accent-pad,0);border-radius:2px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:var(--signature-h,0px);background:var(--signature,transparent)}
+.fm-bar i{background:var(--signature,var(--frost))}
+.logo b,.sum-txt h2,.step-h h3,.verdict h4,.hist-empty b,.quiz h3,.sheet h3,.fm-body h2,.fm-done .big{text-transform:var(--display-case,none)}
+.sum-txt h2,.step-h h3,.hist-empty b,.quiz h3,.sheet h3,.fm-body h2{font-weight:var(--heading-weight,500)}
+.logo b{font-size:calc(17px * var(--display-scale,1))}
+.sum-txt h2{font-size:calc(15px * var(--display-scale,1))}
+.step-h h3,.quiz h3{font-size:calc(17px * var(--display-scale,1))}
+.sheet h3,.verdict h4{font-size:calc(18px * var(--display-scale,1))}
+.fm-body h2{font-size:calc(clamp(22px,6.2vw,28px) * var(--display-scale,1))}
+.fm-done .big{font-size:calc(26px * var(--display-scale,1))}

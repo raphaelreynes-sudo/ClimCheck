@@ -604,6 +604,18 @@
   }
   $("#filePlate").addEventListener("change", onPlate); $("#filePlatePick").addEventListener("change", onPlate);
 
+  /* ---------- Voix de la marque : CC_BRAND.voix remplace des textes entiers à l'affichage ----------
+     Exemple dans brand.js : voix: { "Démarrer": "Je commence", "Défaut": "Pas bon" }. Sans voix, rien ne change. */
+  (function voix() {
+    const V = BRAND.voix; if (!V) return;
+    const has = Object.prototype.hasOwnProperty;
+    const fix = root => { if (!root) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && has.call(V, t)) n.nodeValue = n.nodeValue.replace(t, V[t]); } };
+    fix(document.body);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => fix(n.nodeType === 3 ? n.parentNode : n))))
+      .observe(document.body, { childList: true, subtree: true });
+  })();
+
   /* ---------- Marque dans l'en-tête ---------- */
   (function brandHeader() {
     const c = BRAND.colors || {}; $("#brandMark").innerHTML = BRAND.symbol(c.fg || "currentColor", c.accent || "currentColor");

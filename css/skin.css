@@ -1,0 +1,146 @@
+/* ClimCheck · habillage « Nuit »
+   Version allégée : moins de texte à l'écran, titres fins, champs sur une simple ligne, pas de boîtes, beaucoup d'air.
+   Se charge après app.css. */
+body{background:var(--ink)}
+
+/* En-tête : le nom seul */
+.top{background:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line)}
+.logo .mark{border:0;width:34px;height:34px}.logo .mark svg{width:32px;height:32px}
+.logo b{font-size:22px;letter-spacing:-.01em}
+.logo b span{font-style:italic}
+.logo small{display:none}
+.prog{background:transparent;border:1px solid var(--line);border-radius:999px;font-weight:400}
+
+/* Boutons */
+.btn{background:transparent;border:1px solid var(--edge);border-radius:999px;font-family:var(--f-body);font-weight:600;font-size:15px;padding:10px 18px}
+.btn.primary{background:var(--frost);color:var(--on-frost);border-color:var(--frost)}
+.btn.heat{background:transparent;color:var(--heat);border-color:var(--heat)}
+.btn.small{padding:6px 14px}
+.btn.ghost{border-color:transparent}
+
+/* L'exemple : un mot et un bouton */
+.example{background:transparent;border:0;border-radius:0;padding:6px 0}
+.example p{font-size:15px;color:var(--mute)}
+.example b{color:var(--text);font-family:var(--f-display);font-style:italic;font-weight:400;font-size:19px}
+
+/* La synthèse : la photo, la jauge, le nom, le verdict */
+.summary{background:var(--panel);border:0;border-radius:8px;padding:0;overflow:hidden;gap:14px 16px;margin-top:10px}
+.summary::before{content:"";grid-column:1/-1;height:150px;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,var(--panel)),url(../img/photo.jpg) center 45%/cover;filter:saturate(.6) brightness(.8)}
+.summary .gauge{margin:0 0 16px 16px;width:72px;height:72px}.gauge svg{width:72px;height:72px}
+.sum-txt{padding:0 16px 16px 0}
+.sum-txt h2{font-style:italic;font-weight:400;font-size:20px!important}
+.sum-txt p{display:none}
+.gauge .num{font-family:var(--f-display);font-size:19px;font-weight:400}
+.gauge .num small{display:none}
+.pill{background:transparent!important;border:1px solid currentColor;border-radius:999px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:0;margin-top:6px}
+.pill::before{display:none}
+
+/* Étapes : numéro fin en couleur, titre fin, pas de texte à côté */
+.step{margin-top:40px}
+.step-h{align-items:baseline;border:0;padding:0;margin-bottom:14px}
+.step-h .n{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:26px;color:var(--heat);border:0;padding:0;line-height:1}
+.step-h .n::before{content:"0"}
+.step-h h3{font-weight:400!important;font-size:24px!important;letter-spacing:-.01em}
+.step-h .aside{display:none}
+.step-h #ptCount{display:inline;font-family:var(--f-mono);font-style:normal;font-size:12px}
+
+/* Champs : une ligne, pas de boîte */
+.card{background:transparent;border:0;padding:0}
+.grid2,.meas{gap:16px 14px}
+label.f>span{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:13px;font-weight:400;color:var(--mute)}
+label.f.req>span::after{color:var(--heat)}
+input.i,select.i,textarea.i{background:transparent;border:0;border-bottom:1px solid var(--edge);border-radius:0;padding:8px 0;font-family:var(--f-body);font-size:17px;min-height:42px}
+textarea.i{border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+input.i:focus,select.i:focus,textarea.i:focus{border-color:var(--heat);box-shadow:none}
+input.i::placeholder,textarea.i::placeholder{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+input.i[type=date]{color-scheme:dark}
+.unit em{font-family:var(--f-mono);font-size:11px}
+.hint{font-size:12.5px;font-style:italic;color:color-mix(in srgb,var(--mute) 85%,transparent)}
+#viewLex .step+.hint,#viewLex .step .hint{display:none}
+.scan{background:var(--panel);border:0;border-radius:8px;min-height:140px}
+.scan .empty{font-size:0}.scan .empty b{font-size:16px;font-family:var(--f-display);font-weight:400;font-style:italic;margin:0}
+.scan .corners i{border-color:var(--heat);border-width:1px!important}
+.plate2{border:0;background:var(--panel);border-radius:8px}
+.or{font-style:italic}
+
+/* Mesures */
+.seg{background:transparent;border:1px solid var(--edge);border-radius:999px}
+.seg button{border-radius:999px;font-family:var(--f-body);font-weight:400}
+.seg button.on{background:var(--frost);color:var(--on-frost);box-shadow:none}
+.ro{background:transparent;border:0;border-bottom:1px solid var(--line);border-left:0;border-radius:0;padding:10px 0}
+.ro b{font-weight:400}
+.ro small{display:none}
+.subh{font-family:var(--f-display);font-style:italic;text-transform:none;letter-spacing:0;font-size:18px;font-weight:400;color:var(--text);margin-top:26px}
+
+/* Check-list */
+.fieldcta{background:var(--panel);border:0;border-radius:8px}
+.fieldcta p{font-size:0}
+.fieldcta p b{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:19px}
+.group-h{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:18px}
+.group-h .bar{height:1px;border-radius:0}
+.item{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0;margin:0}
+.item.s-ok,.item.s-{border-color:var(--line);border-style:solid}
+.item.s-def{border-color:var(--line);box-shadow:inset 2px 0 0 var(--bad);padding-left:12px}
+.item-top p{font-weight:400;font-size:15.5px}
+.item-top p small{display:none}
+.tag{border-radius:999px;font-family:var(--f-body);font-style:italic;letter-spacing:0}
+.tri button{background:transparent;border:1px solid var(--edge);border-radius:999px;font-family:var(--f-body);font-weight:400}
+.tri button.on.ok,.tri button.on.def,.tri button.on.na{background:transparent}
+
+/* Rapport */
+.missing{background:transparent;border:0;border-left:2px solid var(--warn);border-radius:0}
+.missing h4{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:18px}
+.verdict{background:transparent!important;border:0;border-left:2px solid currentColor;border-radius:0}
+.verdict.ok{color:var(--ok)}.verdict.warn{color:var(--warn)}.verdict.bad{color:var(--bad)}
+.verdict h4{font-style:italic;font-weight:400}
+.verdict p,.verdict ul{color:var(--mute)}
+
+/* Historique, lexique, quiz */
+.hcard,.term{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0;margin:0}
+.hist-empty b{font-style:italic;font-weight:400}
+.quiz{background:var(--panel);border:0;border-radius:8px}
+.quiz .ey{font-family:var(--f-mono);color:var(--heat);font-size:10px;letter-spacing:.06em}
+.quiz h3{font-weight:400!important;line-height:1.2}
+.quiz .dots{display:none}
+.quiz .opts button{background:transparent;border:1px solid var(--edge);border-radius:999px;font-family:var(--f-body);font-weight:400}
+.quiz .opts button.good,.quiz .opts button.bad{background:transparent}
+.chips button{background:transparent;border:1px solid var(--edge);border-radius:999px;font-family:var(--f-body);font-weight:400}
+.chips button.on{background:var(--frost);border-color:var(--frost);color:var(--on-frost)}
+.lsec h4{font-family:var(--f-display);font-style:italic;text-transform:none;letter-spacing:0;font-size:19px;color:var(--text);font-weight:400}
+.term .code,.sheet .hd .code{background:transparent;border:1px solid var(--heat);border-radius:999px;color:var(--heat);font-weight:500}
+.term .lv{display:none}
+.term p.cc{display:none}
+
+/* Bulle d'un mot */
+.sheet{background:var(--panel);border:0;border-radius:18px 18px 0 0}
+.sheet h3{font-style:italic;font-weight:400!important}
+.sheet .sub{display:none}
+.sheet .box{background:transparent;border:0;border-left:1px solid var(--heat);border-radius:0;padding:4px 0 4px 12px}
+.sheet .box b{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--heat);font-weight:400;font-style:italic}
+.lx{text-decoration-style:solid;text-decoration-color:color-mix(in srgb,var(--heat) 70%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* Mode terrain : la question, trois réponses, rien d'autre */
+.fm{background:var(--ink)}
+.fm-top .l span{font-family:var(--f-mono);font-size:11px}
+.fm-bar{height:2px;border-radius:0;background:var(--line)}
+.fm-bar i{background:var(--heat)}
+.fm-body{gap:12px}
+.fm-body .g{font-family:var(--f-mono);font-size:10.5px;color:var(--heat);letter-spacing:.06em}
+.fm-body h2{font-weight:400!important;line-height:1.15;letter-spacing:-.01em}
+.fm-body .d{font-style:italic;font-size:14.5px}
+.fm-btns{gap:10px;margin-top:12px}
+.fm-btns button{background:transparent;border:1px solid var(--edge);border-radius:999px;font-family:var(--f-body);font-weight:400;font-size:19px;min-height:62px}
+.fm-btns button.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+.fm-btns button.def{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,transparent)}
+.fm-btns button.on.ok{background:var(--ok-bg);border-color:var(--ok)}
+.fm-btns button.on.def{background:var(--bad-bg);border-color:var(--bad)}
+.fm-btns button.na{font-size:15px;min-height:50px;border-color:var(--line)}
+.fm-btns svg{width:20px;height:20px}
+.fm-done .big{font-style:italic;font-weight:400}
+
+/* Onglets */
+.tabs{background:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid var(--line)}
+.tabs button{font-family:var(--f-body);font-weight:400;font-size:12.5px;border-radius:0}
+.tabs button.on{background:transparent;color:var(--text);box-shadow:inset 0 1.5px 0 var(--heat)}
+.toast{background:var(--frost);color:var(--on-frost);border-radius:999px;font-family:var(--f-body);font-weight:400}
+.about,.saved{font-family:var(--f-body);font-style:italic;font-size:12px}

@@ -1,16 +1,40 @@
-/* ClimCheck · marque (nom, logo, couleurs du rapport Word)
-   Les couleurs de l'appli sont dans css/brand.css ; ici, ce que le code doit connaître. */
-window.CC_BRAND = {
-  name: "ClimCheck",
-  parts: ["Clim", "Check"],          // la 2e partie s'affiche en couleur d'accent
-  tagline: "Contrôle après pose",
-  // Symbole du logo, dessiné sur une grille de 64 x 64. fg = trait principal, ac = accent.
-  symbol: function (fg, ac) {
-    return '<svg viewBox="0 0 64 64" aria-hidden="true">'
-      + '<path d="M14 24h36M14 32h36M14 40h20" stroke="' + fg + '" stroke-width="4.5" stroke-linecap="round"/>'
-      + '<circle cx="46" cy="42" r="7" fill="' + ac + '"/></svg>';
-  },
-  colors: { fg: "#7fe3f0", accent: "#ff8a6b", iconBg: "#0e1726" },
-  // Rapport Word : couleurs en hexadécimal sans #
-  report: { band: "0B1B33", bandText: "FFFFFF", bandAccent: "7FE3F0", title: "0B1B33", rule: "1BA7BD", font: "Segoe UI" }
-};
+/* ClimCheck · marque « Nuit menthe » (nom, logo, voix, couleurs du rapport Word)
+   Les couleurs de l'appli sont dans css/brand.css ; ici, ce que le code doit connaître.
+   Logo « Souffle thermique » : une petite hélice, et l'air froid qui s'en échappe en courbes de température.
+   Il est dessiné par logos/logos3.js (dossier marque) ; pour le changer, on remplace LOGO ci-dessous puis on relance tools/icons.js. */
+(function () {
+  const LOGO = '<svg viewBox="0 0 100 100"><defs><linearGradient id="cc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8f0e3"/><stop offset=".55" stop-color="#86d3bb"/><stop offset="1" stop-color="#2f6b5c"/></linearGradient></defs><rect width="100" height="100" rx="22.5" fill="#121211"/><path d="M70.1 50L69.4 51.4L68.5 52.8L67.5 54L66.4 55.0L65.3 56L64.1 56.8L63.1 57.5L62.1 58.2L61.2 58.9L60.4 59.6L59.6 60.4L59.0 61.3L58.3 62.2L57.6 63.3L56.9 64.4L56.1 65.5L55.1 66.7L54.0 67.8L52.8 68.8L51.4 69.7L50 70.3L48.4 70.7L46.8 70.9L45.2 70.7L43.7 70.3L42.3 69.5L41.0 68.6L39.9 67.4L39.0 66.1L38.2 64.6L37.7 63.1L37.3 61.7L37.1 60.2L37 58.8L36.9 57.5L36.7 56.3L36.6 55.2L36.4 54.1L36.1 53.1L35.7 52.1L35.2 51.1L34.6 50L34.0 48.8L33.4 47.5L32.9 46.1L32.5 44.6L32.2 43.0L32.1 41.4L32.3 39.8L32.7 38.2L33.4 36.8L34.3 35.5L35.5 34.4L36.8 33.5L38.3 32.9L39.9 32.5L41.5 32.4L43.1 32.5L44.7 32.8L46.1 33.2L47.5 33.7L48.8 34.3L50 34.8L51.1 35.3L52.1 35.8L53.1 36.1L54.2 36.3L55.2 36.5L56.4 36.6L57.6 36.7L59.0 36.7L60.4 36.9L61.9 37.1L63.4 37.5L64.9 38.1L66.3 38.8L67.6 39.8L68.7 40.9L69.6 42.2L70.3 43.7L70.7 45.2L70.8 46.8L70.6 48.4L70.1 50Z" fill="none" stroke="#b6ddca" stroke-width="1.0" opacity="0.7"/><path d="M71.9 50L71 51.5L69.9 53L68.7 54.2L67.6 55.4L66.5 56.4L65.5 57.4L64.6 58.4L63.8 59.4L63.1 60.4L62.5 61.6L61.9 62.8L61.3 64.2L60.6 65.6L59.9 67.1L59 68.6L57.9 70.1L56.6 71.5L55.2 72.8L53.5 73.8L51.8 74.5L50 74.9L48.1 75.0L46.2 74.7L44.5 74.1L42.8 73.1L41.3 71.9L40.0 70.5L39.0 69.0L38.1 67.4L37.4 65.7L36.9 64.0L36.5 62.5L36.1 61.0L35.7 59.6L35.4 58.4L34.9 57.2L34.3 56.1L33.6 55.0L32.9 53.9L32.0 52.7L31.1 51.4L30.1 50L29.3 48.4L28.5 46.7L27.9 44.9L27.6 43.1L27.5 41.2L27.8 39.3L28.4 37.5L29.2 35.8L30.4 34.4L31.8 33.1L33.5 32.2L35.2 31.5L37.1 31.1L39.0 30.9L40.8 31.0L42.6 31.2L44.3 31.6L45.9 32.0L47.3 32.4L48.7 32.8L50 33.1L51.2 33.3L52.5 33.3L53.8 33.3L55.1 33.2L56.6 33.0L58.2 32.9L59.9 32.8L61.6 32.8L63.5 33.0L65.3 33.4L67.1 34.1L68.8 34.9L70.3 36.1L71.6 37.5L72.5 39.1L73.2 40.8L73.6 42.7L73.6 44.6L73.3 46.4L72.7 48.2L71.9 50Z" fill="none" stroke="#bfdfcd" stroke-width="0.9" opacity="0.6"/><path d="M73.0 50L71.9 51.6L70.8 53.1L69.8 54.5L68.8 55.8L68.0 57.0L67.3 58.3L66.7 59.6L66.2 61.1L65.8 62.6L65.4 64.3L64.9 66.0L64.3 67.9L63.5 69.8L62.5 71.7L61.3 73.5L59.8 75.1L58.1 76.5L56.3 77.6L54.2 78.4L52.1 78.7L50 78.7L47.8 78.3L45.8 77.5L43.9 76.3L42.2 75L40.8 73.4L39.5 71.6L38.5 69.9L37.6 68.1L36.8 66.4L36.1 64.8L35.5 63.4L34.8 62.0L34.1 60.8L33.2 59.6L32.2 58.5L31.1 57.4L29.9 56.2L28.6 54.8L27.3 53.4L26.0 51.8L24.9 50L23.9 48.0L23.2 45.9L22.9 43.8L22.8 41.6L23.2 39.5L24 37.4L25.1 35.6L26.5 34L28.2 32.6L30.1 31.5L32.2 30.8L34.3 30.3L36.4 30.1L38.5 30.0L40.4 30.1L42.3 30.3L44.0 30.5L45.6 30.7L47.1 30.8L48.5 30.8L50 30.6L51.4 30.3L53.0 29.9L54.6 29.5L56.4 29.0L58.3 28.6L60.4 28.3L62.5 28.2L64.7 28.4L66.8 28.8L68.9 29.6L70.8 30.7L72.4 32.0L73.8 33.7L74.8 35.6L75.5 37.6L75.9 39.8L75.8 42.0L75.5 44.1L74.8 46.2L74.0 48.2L73.0 50Z" fill="none" stroke="#c9e1d0" stroke-width="0.9" opacity="0.6"/><path d="M73.7 50L72.8 51.7L71.9 53.3L71.3 54.8L70.7 56.4L70.4 58.0L70.1 59.7L69.9 61.5L69.7 63.4L69.5 65.5L69.1 67.7L68.5 70.0L67.8 72.3L66.7 74.5L65.3 76.5L63.6 78.4L61.7 79.9L59.5 81.0L57.2 81.8L54.8 82.1L52.3 81.9L50 81.3L47.7 80.4L45.6 79.1L43.7 77.5L42.0 75.8L40.5 74.0L39.2 72.2L38.1 70.5L37.1 68.8L36.1 67.3L35.1 66.0L34.0 64.8L32.8 63.6L31.5 62.6L30.0 61.5L28.4 60.3L26.7 59.1L25.0 57.7L23.3 56.0L21.7 54.2L20.4 52.2L19.3 50L18.5 47.6L18.2 45.2L18.2 42.7L18.8 40.3L19.7 38.1L21.1 36.1L22.8 34.3L24.8 32.8L26.9 31.6L29.2 30.7L31.5 30.1L33.8 29.7L36.0 29.5L38.1 29.4L40.0 29.4L41.8 29.3L43.5 29.1L45.1 28.7L46.7 28.3L48.3 27.7L50 26.9L51.7 26.1L53.7 25.3L55.8 24.5L58.0 23.8L60.4 23.4L62.8 23.2L65.3 23.4L67.7 23.9L70.0 24.8L72.1 26.1L73.9 27.8L75.3 29.7L76.4 31.9L77.1 34.3L77.4 36.7L77.4 39.2L77.0 41.6L76.3 43.9L75.5 46.1L74.6 48.1L73.7 50Z" fill="none" stroke="#d2e3d3" stroke-width="0.8" opacity="0.5"/><path d="M74.7 50L74.3 51.8L74.0 53.6L73.9 55.4L73.9 57.3L74.0 59.4L74.1 61.6L74.2 64.0L74.2 66.5L74 69.1L73.4 71.7L72.6 74.4L71.4 76.8L69.8 79.1L67.9 81.1L65.7 82.7L63.3 83.8L60.6 84.5L57.9 84.7L55.2 84.4L52.5 83.7L50 82.6L47.6 81.2L45.5 79.6L43.6 77.9L41.9 76.1L40.3 74.4L38.9 72.8L37.6 71.4L36.2 70.1L34.8 68.9L33.3 67.9L31.6 67.0L29.8 66.1L27.8 65.1L25.7 64.0L23.5 62.7L21.4 61.2L19.3 59.4L17.5 57.4L15.9 55.1L14.8 52.6L14.0 50L13.7 47.2L14 44.5L14.7 41.9L15.9 39.4L17.5 37.2L19.4 35.3L21.7 33.6L24.0 32.3L26.5 31.2L28.9 30.5L31.3 29.9L33.6 29.4L35.6 29.0L37.6 28.5L39.4 28.0L41.1 27.3L42.7 26.5L44.4 25.5L46.1 24.4L47.9 23.2L50 21.9L52.1 20.7L54.5 19.6L57.1 18.7L59.8 18.1L62.5 17.9L65.3 18.1L67.9 18.8L70.4 19.9L72.7 21.5L74.6 23.4L76.1 25.7L77.2 28.2L77.9 30.9L78.2 33.6L78.2 36.3L77.9 39.0L77.3 41.5L76.7 43.9L76.0 46.0L75.3 48.1L74.7 50Z" fill="none" stroke="#dce5d6" stroke-width="0.8" opacity="0.4"/><path d="M76.8 50L77.0 52.0L77.4 54.1L77.9 56.3L78.4 58.7L78.9 61.3L79.3 64.1L79.5 67.0L79.3 70.0L78.8 73.0L77.9 75.9L76.5 78.6L74.7 81.0L72.6 83.1L70.0 84.7L67.3 85.9L64.3 86.5L61.3 86.6L58.2 86.2L55.3 85.4L52.5 84.3L50 82.9L47.6 81.3L45.5 79.7L43.5 78.1L41.7 76.6L40.0 75.3L38.3 74.2L36.5 73.2L34.7 72.4L32.7 71.6L30.5 71L28.1 70.2L25.6 69.4L23.0 68.3L20.4 67.0L17.9 65.4L15.6 63.4L13.5 61.2L11.9 58.7L10.6 55.9L9.9 53L9.8 50L10.2 47.0L11.1 44.1L12.6 41.4L14.4 39.0L16.6 36.9L18.9 35.0L21.5 33.5L24.0 32.2L26.4 31.2L28.8 30.3L31.0 29.5L33.0 28.7L34.8 27.8L36.5 26.7L38.2 25.5L39.8 24.1L41.5 22.6L43.3 20.9L45.3 19.2L47.5 17.5L50 15.9L52.6 14.5L55.5 13.4L58.4 12.8L61.5 12.6L64.5 12.9L67.4 13.8L70.0 15.2L72.4 17.0L74.4 19.3L76.0 21.8L77.2 24.7L78.0 27.6L78.4 30.6L78.5 33.5L78.3 36.3L78 39.0L77.6 41.4L77.2 43.7L76.9 45.9L76.7 47.9L76.8 50Z" fill="none" stroke="#e5e7d9" stroke-width="0.7" opacity="0.4"/><path d="M80.4 50L81.4 52.3L82.4 54.8L83.4 57.6L84.2 60.5L84.9 63.7L85.2 66.9L85.1 70.3L84.5 73.5L83.5 76.7L81.9 79.6L79.8 82.2L77.3 84.3L74.5 85.9L71.4 87.0L68.1 87.6L64.8 87.7L61.5 87.2L58.3 86.4L55.3 85.3L52.5 84.0L50 82.7L47.6 81.3L45.4 80.0L43.3 78.9L41.3 78.0L39.2 77.3L37.0 76.8L34.7 76.3L32.2 76.0L29.5 75.6L26.6 75.1L23.7 74.4L20.6 73.3L17.6 72.0L14.8 70.3L12.2 68.1L10.0 65.6L8.3 62.8L7.1 59.7L6.5 56.5L6.5 53.2L7.1 50L8.3 46.8L9.9 43.9L11.9 41.3L14.2 38.9L16.6 36.9L19.2 35.1L21.6 33.6L24.0 32.2L26.2 31.0L28.2 29.7L30.0 28.4L31.6 27.0L33.2 25.4L34.7 23.6L36.3 21.6L38.0 19.4L39.9 17.2L42.0 15.0L44.4 12.9L47.0 10.9L50 9.4L53.1 8.2L56.3 7.6L59.7 7.5L62.9 8.0L66.0 9.1L68.9 10.7L71.4 12.9L73.5 15.4L75.2 18.3L76.5 21.3L77.4 24.5L77.9 27.6L78.2 30.7L78.3 33.6L78.3 36.3L78.3 38.8L78.4 41.2L78.6 43.4L79.0 45.6L79.6 47.7L80.4 50Z" fill="none" stroke="#efe9dc" stroke-width="0.7" opacity="0.3"/><g transform="translate(50 50) scale(0.4) rotate(-12) translate(-50 -50)"><path d="M50 50C47 38 52 22 66 18C77 16 81 26 75 34C69 42 58 46 50 50Z" transform="rotate(0 50 50)" fill="url(#cc-g)"/><path d="M50 50C47 38 52 22 66 18C77 16 81 26 75 34C69 42 58 46 50 50Z" transform="rotate(120 50 50)" fill="url(#cc-g)"/><path d="M50 50C47 38 52 22 66 18C77 16 81 26 75 34C69 42 58 46 50 50Z" transform="rotate(240 50 50)" fill="url(#cc-g)"/></g><circle cx="50" cy="50" r="3.4" fill="#efe9dc"/><circle cx="50" cy="50" r="1.1" fill="#121211"/></svg>';
+  window.CC_BRAND = {
+    name: "ClimCheck",
+    parts: ["Clim", "Check"],          // la 2e partie en italique menthe
+    tagline: "",
+    // Petit logo de l'en-tête (le même que l'icône)
+    symbol: function () { return LOGO.replace("<svg ", '<svg aria-hidden="true" '); },
+    // Icône de l'écran d'accueil : le dessin remplit toute l'icône
+    iconSvg: LOGO,
+    colors: { fg: "#efe9dc", accent: "#86d3bb", iconBg: "#121211", glow: "transparent" },
+    // La voix : peu de mots (texte d'origine : nouveau texte ; "" efface)
+    voix: {
+      "Exemple fictif.": "Exemple",
+      "Voici à quoi ressemble un contrôle rempli. Touche « Démarrer » pour un vrai contrôle.": "",
+      "Démarrer": "Je commence",
+      "Identifier l'appareil": "Appareil",
+      "Points de contrôle": "Points",
+      "Mode terrain": "Un point à la fois",
+      "Un point à la fois, gros boutons, l'appli passe toute seule au suivant.": "",
+      "Lancer": "J'y vais",
+      "Reprendre": "Je reprends",
+      "OK": "C'est bon",
+      "Défaut": "Souci",
+      "Non applicable": "Pas concerné",
+      "N/A": "—",
+      "Ce que tu as constaté": "Ce que j'ai vu",
+      "Photo de la plaque signalétique": "Photo de la plaque",
+      "Historique": "Mes contrôles",
+      "Lexique": "Les mots"
+    },
+    logoFont: "Fraunces",
+    // Rapport Word : couleurs en hexadécimal sans #
+    report: { band: "121211", bandText: "EFE9DC", bandAccent: "86D3BB", title: "121211", rule: "86D3BB", font: "Georgia" }
+  };
+})();

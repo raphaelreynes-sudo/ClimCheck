@@ -9,8 +9,9 @@ Elle s'installe sur l'écran d'accueil de l'iPhone avec sa propre icône, sans a
 | Fichier | Ce qu'il contient | Quand y toucher |
 |---|---|---|
 | `index.html` | La page : en-tête, onglets, ordre des fichiers | Rarement |
-| `css/brand.css` | **Toute la marque** : couleurs, polices, arrondis | Pour changer de look |
-| `js/brand.js` | Nom, logo, couleurs du rapport Word | Pour changer de nom ou de logo |
+| `css/brand.css` | **La marque** : couleurs, polices, arrondis | Pour changer de look |
+| `css/skin.css` | L'habillage propre à la marque | Pour changer de look |
+| `js/brand.js` | Nom, logo, voix (mots de l'appli), couleurs du rapport Word | Pour changer de nom, de logo ou de mots |
 | `js/checklist.js` | **Les points de contrôle** | Pour ajouter, retirer ou modifier un point |
 | `js/lexique.js` | **Les mots de la clim** et le quiz du jour | Pour ajouter un mot ou une question |
 | `js/config.js` | Numéro de version, adresse du serveur IA | À chaque mise en ligne |
@@ -20,12 +21,13 @@ Elle s'installe sur l'écran d'accueil de l'iPhone avec sa propre icône, sans a
 | `js/platform.js` | Où sont gardés les contrôles, comment parler à l'IA | Presque jamais |
 | `fonts/` | Les polices, gardées dans le site | Quand tu changes de police |
 | `icons/` | Icône de l'écran d'accueil | Quand tu changes de logo |
+| `img/` | La photo de la synthèse | Quand tu changes de photo |
 | `serveur-ia/` | Le petit serveur qui fait lire les plaques (optionnel) | Une fois, pour l'activer |
 
 ## Mettre une nouvelle version en ligne
 
 1. Modifie le fichier voulu (sur GitHub : ouvre le fichier, crayon, « Commit changes »).
-2. Augmente le numéro de version **aux deux endroits** : `js/config.js` (`appVersion`) et `sw.js` (`VERSION`). Exemple : `4.0.0` devient `4.0.1`.
+2. Augmente le numéro de version **aux deux endroits** : `js/config.js` (`appVersion`) et `sw.js` (`VERSION`). Exemple : `4.1.0` devient `4.1.1`.
 3. Attends une minute que GitHub Pages publie, puis ouvre l'appli deux fois sur le téléphone : la nouvelle version s'installe à la première ouverture et s'affiche à la suivante.
 
 Sans l'étape 2, les téléphones gardent l'ancienne version.
@@ -52,7 +54,14 @@ Change aussi la date `version` en haut du fichier : elle s'imprime en bas de cha
 
 ## La marque
 
-Tout le look tient dans `css/brand.css` (couleurs, polices, arrondis) et `js/brand.js` (nom, logo, couleurs du rapport). Les choix faits dans l'atelier de marque s'appliquent là. Si tu changes de police, il faut aussi remplacer les fichiers de `fonts/` et la liste de `sw.js`.
+Identité actuelle : **Nuit menthe** (noir doux, crème, menthe), logo **Souffle thermique**.
+
+- `css/brand.css` : les couleurs, les polices, les arrondis. La couleur de la marque est `--heat` (la menthe).
+- `css/skin.css` : l'habillage que les couleurs seules ne font pas (champs sur une ligne, pas de boîtes, textes masqués pour alléger).
+- `js/brand.js` : le nom, le logo (`LOGO`, un dessin SVG qui sert d'icône et de petit logo en haut), les couleurs du rapport Word, et la **voix** : `voix` remplace des textes de l'appli à l'affichage, par exemple `"Défaut": "Souci"`. Mettre `""` efface un texte.
+- `img/photo.jpg` : la photo en tête de la synthèse (la cassette Hitachi de l'école).
+
+Si tu changes de police ou de photo, il faut aussi remplacer les fichiers de `fonts/` ou `img/` et la liste de `sw.js`. Si tu changes le logo, il faut refaire les icônes de `icons/` (outil `icons.js`).
 
 ## Lire les plaques avec l'IA (optionnel)
 

@@ -1,32 +1,34 @@
-/* ClimCheck · identité visuelle
-   Ce fichier contient TOUTE la marque : couleurs, polices, arrondis.
-   Pour changer de look, on ne touche qu'ici (et à js/brand.js pour le logo).
-   Valeurs actuelles : thème d'origine, en attendant les choix de l'atelier de marque. */
+/* ClimCheck · identité « Nuit menthe »
+   L'idée : la fraîcheur de l'air soufflé, de nuit. Terrain nuit allégé : moins de texte, titres fins, champs sur une ligne, ta photo en tête.
+   Pour changer la couleur, on ne touche qu'à --heat ici (et à colors dans js/brand.js). */
 :root{
-  /* Fonds */
-  --ink:#070d18;        /* fond de la page */
-  --panel:#0e1726;      /* cartes */
-  --panel2:#132036;     /* cartes en relief, boutons */
-  --line:#22324c;       /* traits et bordures */
-  /* Textes */
-  --text:#e7eef9;
-  --mute:#8496b3;
-  /* Accents de marque */
-  --frost:#7fe3f0;      /* accent principal (boutons, liens) */
-  --on-frost:#04202a;   /* texte posé sur l'accent */
-  --heat:#ff8a6b;       /* accent secondaire */
-  --on-heat:#2a0d05;
-  /* Couleurs de résultat (ne font pas partie de la marque) */
-  --ok:#5fe3a1; --warn:#ffc857; --bad:#ff5d6c;
-  --ok-bg:rgba(95,227,161,.12); --warn-bg:rgba(255,200,87,.12); --bad-bg:rgba(255,93,108,.13); --frost-bg:rgba(127,227,240,.10);
-  /* Polices */
-  --f-display:"Unbounded","Manrope",system-ui,sans-serif;
-  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --display-weight:700; --display-stretch:100%; --display-spacing:.02em;
-  /* Formes */
-  --r:14px;     /* cartes */
-  --rb:11px;    /* boutons */
-  --rc:999px;   /* pastilles */
+  /* Fonds : noir doux */
+  --ink:#121211;
+  --panel:#1a1a18;
+  --panel2:#222220;
+  --line:#2b2a27;
+  --edge:#3d3b37;
+  /* Textes : crème */
+  --text:#efe9dc;
+  --mute:#9d978b;
+  /* Boutons pleins : crème. Couleur de la marque : --heat */
+  --frost:#efe9dc;
+  --on-frost:#121211;
+  --heat:#86d3bb;
+  --on-heat:#121211;
+  --frost-bg:rgba(134,211,187,.12);
+  --signature:transparent; --signature-h:0px;
+  --mark-bg:transparent;
+  --name-accent:#86d3bb;
+  /* Résultats : vert, ambre, rouge (pas d'orange) */
+  --ok:#8fcf9f; --warn:#e2c15e; --bad:#ec5b5f;
+  --ok-bg:rgba(143,207,159,.10); --warn-bg:rgba(226,193,94,.10); --bad-bg:rgba(236,91,95,.10);
+  /* Polices : Fraunces fin (titres), Source Serif 4 (texte), IBM Plex Mono (chiffres) */
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --display-weight:500; --display-stretch:100%; --display-spacing:-.01em;
+  --display-scale:1.25; --heading-weight:400; --display-case:none;
+  --r:8px; --rb:999px; --rc:999px;
   color-scheme:dark;
 }

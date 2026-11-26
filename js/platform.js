@@ -10,6 +10,23 @@
 
   async function use(n) { try { return inClaude ? await window.claude.use(n) : null; } catch (e) { return null; } }
 
+  /* Mises à jour de l'appli installée (écran d'accueil).
+     L'iPhone ne relance pas l'appli quand on revient dessus : on demande donc la nouvelle version
+     à l'ouverture, au retour dans l'appli et toutes les 30 min. Quand elle est là, app.js recharge
+     la page (après avoir enregistré le contrôle) : évènement "cc-update". */
+  function swUpdates() {
+    const sw = navigator.serviceWorker; let ctrl = sw.controller, reg = null, last = 0;
+    const check = () => { if (reg && Date.now() - last > 15000) { last = Date.now(); reg.update().catch(() => {}); } };
+    sw.register("sw.js", { updateViaCache: "none" }).then(r => { reg = r; last = Date.now(); }).catch(() => {});
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
+    window.addEventListener("pageshow", check); window.addEventListener("online", check);
+    setInterval(check, 30 * 60 * 1000);
+    sw.addEventListener("controllerchange", () => {
+      const prev = ctrl; ctrl = sw.controller;
+      if (prev) window.dispatchEvent(new CustomEvent("cc-update")); // première installation : rien à recharger
+    });
+  }
+
   /* ---------- Stockage sur le téléphone (IndexedDB) ---------- */
   function openIdb() {
     return new Promise((res, rej) => {
@@ -104,7 +121,7 @@
       try { P.store = await localStore(); } catch (e) { P.store = null; }
       const url = window.CC_CONFIG && window.CC_CONFIG.aiEndpoint;
       if (url) P.ai = endpointAI(url);
-      if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(() => {}); }
+      if ("serviceWorker" in navigator && location.protocol === "https:") swUpdates();
     }
     return P;
   })();

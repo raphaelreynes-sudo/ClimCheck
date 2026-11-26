@@ -742,6 +742,22 @@
     $("#brandTag").textContent = BRAND.tagline || "";
   })();
 
+  /* ---------- Nouvelle version ----------
+     platform.js prévient quand la nouvelle version est installée. On enregistre le contrôle puis on recharge.
+     Si un champ est en cours de saisie, on attend la prochaine ouverture de l'appli pour ne rien couper. */
+  let pendingUpdate = false;
+  async function applyUpdate() {
+    pendingUpdate = false; lsSet();
+    try { if (dirty) await persist(false); } catch (e) { /* le brouillon reste dans le téléphone */ }
+    location.reload();
+  }
+  window.addEventListener("cc-update", () => {
+    const a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { pendingUpdate = true; return; }
+    toast("Nouvelle version"); setTimeout(applyUpdate, 700);
+  });
+  document.addEventListener("visibilitychange", () => { if (pendingUpdate && document.visibilityState === "visible") applyUpdate(); });
+
   /* ---------- Démarrage ---------- */
   (async function boot() {
     const d = (() => { try { return JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { return null; } })();

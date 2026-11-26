@@ -2,7 +2,7 @@
    Garde l'appli dans le téléphone pour qu'elle s'ouvre et marche sans réseau (cave, chaufferie, toit).
    À CHAQUE MISE EN LIGNE : augmenter VERSION ici ET appVersion dans js/config.js (même numéro).
    Sinon les téléphones gardent l'ancienne version. Si tu ajoutes un fichier au site, ajoute-le à FILES. */
-const VERSION = "4.2.0";
+const VERSION = "4.2.1";
 const CACHE = "climcheck-" + VERSION;
 const FILES = [
   "./", "index.html", "manifest.webmanifest",

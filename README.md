@@ -29,8 +29,8 @@ Elle s'installe sur l'écran d'accueil de l'iPhone avec sa propre icône, sans a
 ## Mettre une nouvelle version en ligne
 
 1. Modifie le fichier voulu (sur GitHub : ouvre le fichier, crayon, « Commit changes »).
-2. Augmente le numéro de version **aux deux endroits** : `js/config.js` (`appVersion`) et `sw.js` (`VERSION`). Exemple : `4.2.0` devient `4.2.1`.
-3. Attends une minute que GitHub Pages publie, puis ouvre l'appli deux fois sur le téléphone : la nouvelle version s'installe à la première ouverture et s'affiche à la suivante.
+2. Augmente le numéro de version **aux deux endroits** : `js/config.js` (`appVersion`) et `sw.js` (`VERSION`). Exemple : `4.2.1` devient `4.2.2`.
+3. Attends quelques minutes que GitHub Pages publie. L'appli installée cherche la nouvelle version à chaque ouverture et à chaque retour dedans : elle affiche « Nouvelle version » et se recharge seule, le contrôle en cours reste enregistré. Si un champ est en train d'être rempli, elle attend la prochaine ouverture. Le numéro de version est en bas de « Mes contrôles ».
 
 Sans l'étape 2, les téléphones gardent l'ancienne version.
 

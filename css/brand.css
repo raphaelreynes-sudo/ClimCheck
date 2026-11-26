@@ -1,0 +1,32 @@
+/* ClimCheck · identité visuelle
+   Ce fichier contient TOUTE la marque : couleurs, polices, arrondis.
+   Pour changer de look, on ne touche qu'ici (et à js/brand.js pour le logo).
+   Valeurs actuelles : thème d'origine, en attendant les choix de l'atelier de marque. */
+:root{
+  /* Fonds */
+  --ink:#070d18;        /* fond de la page */
+  --panel:#0e1726;      /* cartes */
+  --panel2:#132036;     /* cartes en relief, boutons */
+  --line:#22324c;       /* traits et bordures */
+  /* Textes */
+  --text:#e7eef9;
+  --mute:#8496b3;
+  /* Accents de marque */
+  --frost:#7fe3f0;      /* accent principal (boutons, liens) */
+  --on-frost:#04202a;   /* texte posé sur l'accent */
+  --heat:#ff8a6b;       /* accent secondaire */
+  --on-heat:#2a0d05;
+  /* Couleurs de résultat (ne font pas partie de la marque) */
+  --ok:#5fe3a1; --warn:#ffc857; --bad:#ff5d6c;
+  --ok-bg:rgba(95,227,161,.12); --warn-bg:rgba(255,200,87,.12); --bad-bg:rgba(255,93,108,.13); --frost-bg:rgba(127,227,240,.10);
+  /* Polices */
+  --f-display:"Unbounded","Manrope",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --display-weight:700; --display-stretch:100%; --display-spacing:.02em;
+  /* Formes */
+  --r:14px;     /* cartes */
+  --rb:11px;    /* boutons */
+  --rc:999px;   /* pastilles */
+  color-scheme:dark;
+}

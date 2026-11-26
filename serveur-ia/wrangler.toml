@@ -1,0 +1,12 @@
+# ClimCheck · réglages du serveur IA (Cloudflare Workers)
+name = "climcheck-ia"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Adresse de ton site : seul lui pourra appeler ce serveur. Plusieurs adresses : séparées par des virgules.
+ALLOWED_ORIGIN = "https://raphaelreynes-sudo.github.io"
+
+# La clé API ne se met JAMAIS ici. Elle s'ajoute avec la commande :
+#   npx wrangler secret put ANTHROPIC_API_KEY
